@@ -54,6 +54,13 @@
 
 * { box-sizing: border-box; }
 
+/* The [hidden] attribute must always win, even over classes that set their own
+   display (e.g. .modal, .editor-workspace use display:flex) -- otherwise an
+   author-stylesheet display rule silently overrides the browser's built-in
+   [hidden] { display: none }, and the element stays visible regardless of the
+   hidden attribute. */
+[hidden] { display: none !important; }
+
 body {
     margin: 0;
     min-height: 100vh;
