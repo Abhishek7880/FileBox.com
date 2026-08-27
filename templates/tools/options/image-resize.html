@@ -1,12 +1,91 @@
 <label>
-    Width (px)
-    <input type="number" name="width" data-type="number" min="1" placeholder="e.g. 800">
+    Unit
+    <select name="unit" id="resize-unit" data-type="string">
+        <option value="px" selected>Pixels (px)</option>
+        <option value="in">Inches (in)</option>
+        <option value="cm">Centimeters (cm)</option>
+    </select>
 </label>
-<label>
-    Height (px)
-    <input type="number" name="height" data-type="number" min="1" placeholder="e.g. 600">
-</label>
+
+<div class="option-row">
+    <label>
+        Width <span id="resize-width-unit" class="hint">(px)</span>
+        <input type="number" name="width" id="resize-width" data-type="number" min="0" step="any" placeholder="e.g. 800">
+    </label>
+    <label>
+        Height <span id="resize-height-unit" class="hint">(px)</span>
+        <input type="number" name="height" id="resize-height" data-type="number" min="0" step="any" placeholder="e.g. 600">
+    </label>
+</div>
+
 <label class="checkbox-label">
-    <input type="checkbox" name="lock_aspect_ratio" data-type="boolean" checked>
-    Lock aspect ratio
+    <input type="checkbox" name="lock_aspect_ratio" id="resize-lock" data-type="boolean" checked>
+    Auto-fit the other dimension (uncheck for custom independent width &amp; height)
 </label>
+
+<label>
+    DPI <span class="hint">(used when unit is inches/cm, and embedded in the output for print sizing)</span>
+    <input type="number" name="dpi" data-type="number" min="72" max="1200" value="96">
+</label>
+
+<label>
+    Quality <span class="hint">(1–100, used for JPEG/WebP output)</span>
+    <input type="number" name="quality" data-type="number" min="1" max="100" value="85">
+</label>
+
+<label>
+    Target file size (KB) <span class="hint">(optional — overrides quality/downsizes automatically to hit this size)</span>
+    <input type="number" name="target_size_kb" data-type="number" min="1" placeholder="e.g. 200">
+</label>
+
+<script>
+(function () {
+    const unitSelect = document.getElementById("resize-unit");
+    const widthInput = document.getElementById("resize-width");
+    const heightInput = document.getElementById("resize-height");
+    const lockCheckbox = document.getElementById("resize-lock");
+    const widthUnitLabel = document.getElementById("resize-width-unit");
+    const heightUnitLabel = document.getElementById("resize-height-unit");
+    const fileInput = document.getElementById("file-input");
+
+    let aspectRatio = null; // originalHeight / originalWidth
+
+    const unitLabels = { px: "(px)", in: "(in)", cm: "(cm)" };
+
+    unitSelect.addEventListener("change", () => {
+        const label = unitLabels[unitSelect.value] || "";
+        widthUnitLabel.textContent = label;
+        heightUnitLabel.textContent = label;
+    });
+
+    if (fileInput) {
+        fileInput.addEventListener("change", () => {
+            const file = fileInput.files && fileInput.files[0];
+            if (!file) return;
+            const img = new Image();
+            const url = URL.createObjectURL(file);
+            img.onload = () => {
+                if (img.naturalWidth && img.naturalHeight) {
+                    aspectRatio = img.naturalHeight / img.naturalWidth;
+                }
+                URL.revokeObjectURL(url);
+            };
+            img.src = url;
+        });
+    }
+
+    function roundForUnit(value) {
+        return unitSelect.value === "px" ? Math.round(value) : Math.round(value * 100) / 100;
+    }
+
+    widthInput.addEventListener("input", () => {
+        if (!lockCheckbox.checked || !aspectRatio || widthInput.value === "") return;
+        heightInput.value = roundForUnit(parseFloat(widthInput.value) * aspectRatio);
+    });
+
+    heightInput.addEventListener("input", () => {
+        if (!lockCheckbox.checked || !aspectRatio || heightInput.value === "") return;
+        widthInput.value = roundForUnit(parseFloat(heightInput.value) / aspectRatio);
+    });
+})();
+</script>

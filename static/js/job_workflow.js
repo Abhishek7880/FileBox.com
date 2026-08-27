@@ -20,12 +20,23 @@ document.addEventListener("DOMContentLoaded", () => {
     let selectedFiles = [];
     let pollTimer = null;
 
+    function extBadge(filename) {
+        const ext = (filename.split(".").pop() || "?").toUpperCase();
+        const badge = document.createElement("span");
+        badge.className = "file-ext-badge";
+        badge.textContent = ext.length > 4 ? ext.slice(0, 4) : ext;
+        return badge;
+    }
+
     function renderFileList() {
         fileListEl.innerHTML = "";
         selectedFiles.forEach((file, index) => {
             const li = document.createElement("li");
+            const info = document.createElement("span");
+            info.className = "file-info";
             const label = document.createElement("span");
             label.textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+            info.append(extBadge(file.name), label);
             const removeBtn = document.createElement("button");
             removeBtn.type = "button";
             removeBtn.textContent = "Remove";
@@ -33,7 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 selectedFiles.splice(index, 1);
                 renderFileList();
             });
-            li.append(label, removeBtn);
+            li.append(info, removeBtn);
             fileListEl.appendChild(li);
         });
         startBtn.disabled = selectedFiles.length === 0;
@@ -121,7 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const li = document.createElement("li");
             const a = document.createElement("a");
             a.href = f.download_url;
-            a.textContent = `Download ${f.filename}`;
+            a.append(extBadge(f.filename), document.createTextNode(`Download ${f.filename}`));
             li.appendChild(a);
             resultFiles.appendChild(li);
         });

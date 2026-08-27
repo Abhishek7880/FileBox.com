@@ -10,6 +10,7 @@ urlpatterns = [
     path("api/", include("apps.tools.urls")),
     path("api/", include("apps.jobs.urls")),
     path("api/", include("apps.users.urls")),
+    path("api/", include("apps.pdf_tools.urls")),
     path("files/<str:token>/download", FileDownloadView.as_view(), name="file-download"),
     path("", include("apps.core.urls")),
 ]

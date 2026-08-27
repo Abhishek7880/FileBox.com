@@ -4,6 +4,15 @@ from apps.tools.models import Tool
 
 MVP_TOOLS = [
     dict(
+        slug="pdf-editor",
+        name="PDF Editor",
+        category=Tool.Category.PDF,
+        description="Add text, images, shapes, drawings, highlights, links and signatures — or edit existing text in place, matching its detected font, size and color.",
+        allowed_extensions=[".pdf", ".jpg", ".jpeg", ".png", ".webp"],
+        max_file_size_mb=50,
+        sort_order=0,
+    ),
+    dict(
         slug="pdf-merge",
         name="Merge PDF",
         category=Tool.Category.PDF,

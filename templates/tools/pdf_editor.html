@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}PDF Editor — FileBox{% endblock %}
+
+{% block content %}
+<section class="editor-page" id="editor-app">
+    {% csrf_token %}
+    <a class="back-link" href="{% url 'home' %}">&larr; All tools</a>
+    <h1>PDF Editor</h1>
+    <p class="tool-description">
+        Add text, images, shapes, drawings, highlights, links and signatures — or click
+        existing text to edit it in place, automatically matched to its detected font,
+        size and color.
+    </p>
+
+    <div id="editor-upload" class="tool-panel">
+        <div id="drop-zone" class="drop-zone">
+            <p>Drag &amp; drop a PDF here, or</p>
+            <label class="file-picker-btn">
+                Choose PDF
+                <input type="file" id="pdf-input" accept=".pdf" hidden>
+            </label>
+            <p class="hint">Up to {{ tool.max_file_size_mb }} MB</p>
+        </div>
+    </div>
+
+    <div id="editor-workspace" class="editor-workspace" hidden>
+        <div class="editor-toolbar" id="editor-toolbar">
+            <button type="button" data-tool="select" class="tool-btn active">Select</button>
+            <button type="button" data-tool="text" class="tool-btn">Text</button>
+            <button type="button" data-tool="image" class="tool-btn">Image</button>
+            <button type="button" data-tool="rect" class="tool-btn">Rectangle</button>
+            <button type="button" data-tool="circle" class="tool-btn">Circle</button>
+            <button type="button" data-tool="line" class="tool-btn">Line</button>
+            <button type="button" data-tool="draw" class="tool-btn">Draw</button>
+            <button type="button" data-tool="highlight" class="tool-btn">Highlight</button>
+            <button type="button" data-tool="underline" class="tool-btn">Underline</button>
+            <button type="button" data-tool="strikethrough" class="tool-btn">Strikethrough</button>
+            <button type="button" data-tool="link" class="tool-btn">Link</button>
+            <button type="button" data-tool="signature" class="tool-btn">Signature</button>
+            <span class="toolbar-spacer"></span>
+            <label class="toolbar-color">
+                <input type="color" id="style-color" value="#111111">
+            </label>
+            <button type="button" id="delete-selected-btn" class="tool-btn tool-btn--danger">Delete</button>
+            <button type="button" id="save-btn" class="primary-btn">Save PDF</button>
+        </div>
+        <p class="hint editor-hint">Click any existing text with <strong>Select</strong> active to edit it in place. Drag to draw rectangles, circles, lines, highlights, underlines, strikethroughs and links; click to place text, images and signatures.</p>
+        <div id="pages-container" class="pages-container"></div>
+    </div>
+
+    <div id="editor-progress" class="progress-area" hidden>
+        <div class="progress-bar"><div id="editor-progress-fill" class="progress-fill"></div></div>
+        <p id="editor-progress-status">Saving…</p>
+    </div>
+    <div id="editor-error" class="error-area" hidden></div>
+    <div id="editor-result" class="result-area" hidden>
+        <h2>Done!</h2>
+        <ul id="editor-result-files"></ul>
+    </div>
+
+    <div id="signature-modal" class="modal" hidden>
+        <div class="modal-content">
+            <h3>Draw your signature</h3>
+            <canvas id="signature-pad" width="400" height="180"></canvas>
+            <div class="modal-actions">
+                <button type="button" id="signature-clear-btn" class="tool-btn">Clear</button>
+                <button type="button" id="signature-cancel-btn" class="tool-btn">Cancel</button>
+                <button type="button" id="signature-use-btn" class="primary-btn">Use signature</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="link-modal" class="modal" hidden>
+        <div class="modal-content">
+            <h3>Link URL</h3>
+            <input type="text" id="link-url-input" placeholder="https://example.com">
+            <div class="modal-actions">
+                <button type="button" id="link-cancel-btn" class="tool-btn">Cancel</button>
+                <button type="button" id="link-confirm-btn" class="primary-btn">Add Link</button>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{% static 'js/pdf_editor.js' %}"></script>
+{% endblock %}

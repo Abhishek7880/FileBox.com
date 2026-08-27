@@ -13,9 +13,14 @@ def home(request):
 
 def tool_page(request, slug):
     tool = get_object_or_404(Tool, slug=slug, enabled=True)
+
+    if tool.slug == "pdf-editor":
+        return render(request, "tools/pdf_editor.html", {"tool": tool})
+
     context = {
         "tool": tool,
         "options_partial": f"tools/options/{tool.slug}.html",
+        "scene_partial": f"tools/scenes/{tool.category}.html",
         "accept": ",".join(tool.allowed_extensions),
         "multiple": tool.slug in ("pdf-merge", "image-to-pdf"),
     }

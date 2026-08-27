@@ -7,4 +7,4 @@ class PdfToolsConfig(AppConfig):
     label = "pdf_tools"
 
     def ready(self):
-        from services.pdf import compress, merge, rotate, split, to_image  # noqa: F401
+        from services.pdf import compress, edit, merge, rotate, split, to_image  # noqa: F401

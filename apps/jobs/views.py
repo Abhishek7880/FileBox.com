@@ -121,8 +121,16 @@ class JobStartView(JobOwnedMixin, APIView):
         if not job.files.filter(file_role=JobFile.Role.INPUT).exists():
             raise DRFValidationError("At least one input file is required before starting.")
 
+        # Some tools (e.g. the PDF editor) only know their final options — the actual
+        # edit operations — once the user finishes interacting client-side, well after
+        # the job was created. Allow /start to supply (or extend) options at this point.
+        if isinstance(request.data, dict) and "options" in request.data:
+            if not isinstance(request.data["options"], dict):
+                raise DRFValidationError("'options' must be an object.")
+            job.options = {**job.options, **request.data["options"]}
+
         job.status = ProcessingJob.Status.QUEUED
-        job.save(update_fields=["status"])
+        job.save(update_fields=["status", "options"])
 
         async_result = process_job.apply_async(args=[job.id], queue=job.tool.category)
         job.celery_task_id = async_result.id
