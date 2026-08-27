@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+.mysql_local_credentials.txt
+media/
+staticfiles/
+*.log
+db.sqlite3
+.pytest_cache/
+.coverage
+htmlcov/
+.claude/

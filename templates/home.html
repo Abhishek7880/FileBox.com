@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <h1>What do you want to do?</h1>
+    <p>Pick a tool below to get started. Files are uploaded, processed, and available to download — then cleaned up automatically.</p>
+</section>
+
+{% for category, tools in categories.items %}
+<section class="tool-category">
+    <h2>{{ category|title }}</h2>
+    <div class="tool-grid">
+        {% for tool in tools %}
+        <a class="tool-card" href="{% url 'tool-page' tool.slug %}">
+            <h3>{{ tool.name }}</h3>
+            <p>{{ tool.description }}</p>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% empty %}
+<p>No tools are available yet. Run <code>manage.py seed_tools</code>.</p>
+{% endfor %}
+{% endblock %}

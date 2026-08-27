@@ -1,0 +1,16 @@
+<label>
+    Mode
+    <select name="mode" data-type="string">
+        <option value="by_range">By page ranges</option>
+        <option value="every_n_pages">Every N pages</option>
+        <option value="all_pages">Every page as its own PDF</option>
+    </select>
+</label>
+<label>
+    Page ranges <span class="hint">(e.g. 1-3,5,7-9 — used in "By page ranges" mode)</span>
+    <input type="text" name="ranges" data-type="string" placeholder="1-3,5,7-9">
+</label>
+<label>
+    N <span class="hint">(used in "Every N pages" mode)</span>
+    <input type="number" name="n" data-type="number" min="1" value="1">
+</label>

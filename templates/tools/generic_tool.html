@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ tool.name }} — FileBox{% endblock %}
+
+{% block content %}
+<section class="tool-page" id="tool-app" data-tool-slug="{{ tool.slug }}" data-multiple="{{ multiple|yesno:'true,false' }}">
+    {% csrf_token %}
+    <a class="back-link" href="{% url 'home' %}">&larr; All tools</a>
+    <h1>{{ tool.name }}</h1>
+    <p class="tool-description">{{ tool.description }}</p>
+
+    <div id="drop-zone" class="drop-zone">
+        <p>Drag &amp; drop files here, or</p>
+        <label class="file-picker-btn">
+            Choose file{{ multiple|yesno:"s," }}
+            <input type="file" id="file-input" accept="{{ accept }}" {% if multiple %}multiple{% endif %} hidden>
+        </label>
+        <p class="hint">Allowed: {{ accept }} — up to {{ tool.max_file_size_mb }} MB</p>
+    </div>
+
+    <ul id="file-list" class="file-list"></ul>
+
+    <div id="tool-options" class="tool-options">
+        {% include options_partial %}
+    </div>
+
+    <button id="start-btn" class="primary-btn" disabled>Start</button>
+
+    <div id="progress-area" class="progress-area" hidden>
+        <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+        <p id="progress-status">Queued…</p>
+    </div>
+
+    <div id="error-area" class="error-area" hidden></div>
+
+    <div id="result-area" class="result-area" hidden>
+        <h2>Done!</h2>
+        <ul id="result-files"></ul>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/api.js' %}"></script>
+<script src="{% static 'js/job_workflow.js' %}"></script>
+{% endblock %}

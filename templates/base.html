@@ -1,0 +1,22 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}All-in-One File Utility Platform{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{% url 'home' %}">FileBox</a>
+        <p class="tagline">Everything you need to work with files — in one place.</p>
+    </header>
+    <main class="site-main">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <p>Files are processed temporarily and deleted automatically after {{ job_retention_hours }} hours. Nothing is stored longer than necessary.</p>
+    </footer>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
