@@ -3,7 +3,7 @@
 
 {% block content %}
 <section class="hero">
-    <h1>What do you want to do?</h1>
+    <h1><span class="reveal-text">What do you want to do?</span></h1>
     <p>Pick a tool below to get started. Files are uploaded, processed, and available to download — then cleaned up automatically.</p>
     <div class="search-bar">
         <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 105.03 11.87l4.55 4.55a1 1 0 001.42-1.42l-4.55-4.55A7 7 0 0010 3zm-5 7a5 5 0 1110 0 5 5 0 01-10 0z"/></svg>
@@ -14,7 +14,7 @@
 <p id="no-results" class="no-results" hidden>No tools match “<span id="no-results-query"></span>”.</p>
 
 {% for category, tools in categories.items %}
-<section class="tool-category" data-category="{{ category }}" style="--i: {{ forloop.counter0 }}">
+<section class="tool-category reveal" data-category="{{ category }}" style="--i: {{ forloop.counter0 }}">
     <h2>{{ category|title }}</h2>
     <div class="tool-grid">
         {% for tool in tools %}

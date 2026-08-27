@@ -10,7 +10,7 @@
     <div class="tool-hero">
         <div class="tool-hero-text">
             <a class="back-link" href="{% url 'home' %}">&larr; All tools</a>
-            <h1>{{ tool.name }}</h1>
+            <h1><span class="reveal-text">{{ tool.name }}</span></h1>
             <p class="tool-description">{{ tool.description }}</p>
             <div class="tool-meta">
                 <span class="meta-chip meta-chip--{{ tool.category }}">{{ tool.category|title }}</span>
