@@ -24,12 +24,14 @@
     --font-display: "Poppins", "Segoe UI", sans-serif;
     --font-body: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
-    /* Bold, playful multi-color palette for category accents & background shapes */
+    /* Bold, playful multi-color palette for category accents & background shapes --
+       kept to exactly orange / dark-yellow(mustard) / lime / black, all at full
+       saturation, matching the reference collage rather than muted/pastel tones. */
     --color-orange: #f2622e;
     --color-orange-soft: #ffe0cf;
-    --color-lime: #a9c72e;
+    --color-lime: #b5d40a;
     --color-lime-soft: #edf5cb;
-    --color-gold: #f5b729;
+    --color-gold: #e8a900;
     --color-gold-soft: #fef0c9;
     --color-teal: #0e8f7d;
     --color-teal-soft: #d9f2ec;
@@ -161,7 +163,7 @@ body {
     height: 20vw;
     top: 4vh;
     right: 8vw;
-    background: var(--color-teal);
+    background: var(--color-gold);
     clip-path: polygon(30% 0%, 100% 20%, 70% 100%, 0% 80%);
     opacity: 0.85;
     animation: bg-drift-3 24s ease-in-out infinite reverse;
@@ -584,7 +586,7 @@ a { color: var(--color-link); }
 }
 
 .scene-blob--a { width: 160px; height: 160px; top: -10px; right: 0; background: linear-gradient(135deg, var(--color-orange), var(--color-gold)); }
-.scene-blob--b { width: 140px; height: 140px; bottom: -10px; left: 10px; background: linear-gradient(135deg, var(--color-lime), var(--color-teal)); }
+.scene-blob--b { width: 140px; height: 140px; bottom: -10px; left: 10px; background: linear-gradient(135deg, var(--color-lime), var(--color-gold)); }
 
 .tool-scene--pdf .scene-blob--a { background: linear-gradient(135deg, var(--cat-pdf), var(--color-gold)); }
 .tool-scene--image .scene-blob--a { background: linear-gradient(135deg, var(--cat-image), var(--color-lime)); }
