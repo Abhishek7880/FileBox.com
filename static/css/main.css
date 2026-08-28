@@ -503,10 +503,6 @@ a { color: var(--color-link); }
     margin-bottom: 1.1rem;
 }
 
-.tool-card:nth-child(3n) .tool-icon-eye { width: 11px; height: 11px; top: 36px; }
-.tool-card:nth-child(3n) .tool-icon-eye:first-child { left: 32px; }
-.tool-card:nth-child(3n) .tool-icon-eye:nth-child(2) { left: 62px; }
-.tool-card:nth-child(3n) .tool-icon-mouth { top: 58px; left: 38px; width: 28px; height: 14px; border-width: 4px; }
 .tool-card:nth-child(3n) .tool-icon::after { top: 10px; left: 14px; width: 30px; height: 12px; }
 
 .tool-icon::after {
@@ -537,28 +533,117 @@ a { color: var(--color-link); }
 
 .tool-icon-eye {
     position: absolute;
-    top: 22px;
-    width: 7px;
-    height: 7px;
+    top: 34%;
+    width: 13%;
+    height: 13%;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.95);
     box-shadow: 0 0 0 1.5px rgba(23, 22, 15, 0.15);
 }
 
-.tool-icon-eye:first-child { left: 20px; }
-.tool-icon-eye:nth-child(2) { left: 38px; }
+.tool-icon-eye:first-child { left: 27%; }
+.tool-icon-eye:nth-child(2) { left: 60%; }
 
 .tool-icon-mouth {
     position: absolute;
-    top: 36px;
-    left: 24px;
-    width: 18px;
-    height: 9px;
-    border-radius: 0 0 18px 18px;
+    top: 54%;
+    left: 35%;
+    width: 30%;
+    height: 16%;
+    border-radius: 0 0 999px 999px;
     background: transparent;
-    border-bottom: 3px solid rgba(255, 255, 255, 0.9);
+    border-bottom: 3px solid rgba(255, 255, 255, 0.95);
     border-left: 3px solid transparent;
     border-right: 3px solid transparent;
+}
+
+.mascot-blush {
+    position: absolute;
+    top: 48%;
+    width: 15%;
+    height: 10%;
+    border-radius: 50%;
+    background: rgba(255, 190, 190, 0.55);
+    z-index: 1;
+}
+
+.mascot-blush--l { left: 10%; }
+.mascot-blush--r { right: 10%; }
+
+/* Small friendly arm nubs on either side of the body. */
+.mascot-arm {
+    position: absolute;
+    top: 42%;
+    width: 16%;
+    height: 34%;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.4);
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    z-index: 0;
+}
+
+.mascot-arm--l { left: -6%; transform: rotate(18deg); }
+.mascot-arm--r { right: -6%; transform: rotate(-18deg); }
+
+.tool-card:hover .mascot-arm--l { transform: rotate(30deg) translateY(-3px); }
+.tool-card:hover .mascot-arm--r { transform: rotate(-30deg) translateY(-3px); }
+.mascot-arm { transition: transform 0.2s ease; }
+
+/* Category-specific prop -- a small distinguishing accessory per mascot,
+   built from plain CSS shapes (never traced from any illustrated
+   character). */
+.mascot-prop {
+    position: absolute;
+    z-index: 2;
+}
+
+.tool-category[data-category="pdf"] .mascot-prop {
+    top: -2%;
+    right: 8%;
+    width: 26%;
+    height: 26%;
+    background: rgba(255, 255, 255, 0.9);
+    clip-path: polygon(100% 0%, 100% 100%, 0% 0%);
+    border-radius: 0 4px 0 0;
+}
+
+.tool-category[data-category="image"] .mascot-prop {
+    bottom: 6%;
+    right: 8%;
+    width: 30%;
+    height: 22%;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 4px;
+}
+
+.tool-category[data-category="image"] .mascot-prop::after {
+    content: "";
+    position: absolute;
+    inset: 22% 30%;
+    border-radius: 50%;
+    background: var(--cat-image);
+}
+
+.tool-category[data-category="ocr"] .mascot-prop {
+    bottom: 4%;
+    right: 6%;
+    width: 26%;
+    height: 26%;
+    border: 3px solid rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    background: transparent;
+}
+
+.tool-category[data-category="ocr"] .mascot-prop::after {
+    content: "";
+    position: absolute;
+    bottom: -22%;
+    right: -18%;
+    width: 45%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.9);
+    transform: rotate(45deg);
+    border-radius: 999px;
 }
 
 /* The face is the sticker's whole visual identity now -- showing the abstract
