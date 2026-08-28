@@ -23,7 +23,7 @@
                 <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
             <span class="tool-card-eyebrow">{{ category }}</span>
-            <img class="tool-icon" src="{% static 'images/stickers/'|add:category|add:'.svg' %}" alt="" aria-hidden="true">
+            <img class="tool-icon" src="{% static 'images/stickers/'|add:tool.slug|add:'.svg' %}" onerror="this.onerror=null; this.src='{% static 'images/stickers/' %}{{ category }}.svg';" alt="" aria-hidden="true">
             <h3>{{ tool.name }}</h3>
             <p>{{ tool.description }}</p>
         </a>
