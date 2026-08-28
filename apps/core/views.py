@@ -17,6 +17,9 @@ def tool_page(request, slug):
     if tool.slug == "pdf-editor":
         return render(request, "tools/pdf_editor.html", {"tool": tool})
 
+    if tool.slug == "pdf-merge":
+        return render(request, "tools/pdf_merge.html", {"tool": tool})
+
     context = {
         "tool": tool,
         "options_partial": f"tools/options/{tool.slug}.html",

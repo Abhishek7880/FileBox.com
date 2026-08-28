@@ -973,6 +973,87 @@ a { color: var(--color-link); }
     to { opacity: 1; transform: translateY(0); }
 }
 
+/* ---------- PDF Merge (drag-to-reorder page grid) ---------- */
+
+.merge-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 0.85rem;
+    margin: 0 0 1.5rem;
+}
+
+.merge-tile {
+    position: relative;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 0.5rem;
+    cursor: grab;
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.merge-tile:active { cursor: grabbing; }
+.merge-tile.dragging { opacity: 0.4; }
+
+.merge-tile.drag-over {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 2px var(--color-accent);
+}
+
+.merge-tile img {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    margin-bottom: 0.4rem;
+    pointer-events: none;
+}
+
+.merge-tile-num {
+    position: absolute;
+    top: 0.4rem;
+    left: 0.4rem;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-size: 0.7rem;
+    font-weight: 700;
+    z-index: 2;
+}
+
+.merge-tile-remove {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+    width: 20px;
+    height: 20px;
+    border: none;
+    border-radius: 50%;
+    background: var(--color-error-soft);
+    color: var(--color-error);
+    font-size: 0.95rem;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 2;
+    transition: background 0.15s ease;
+}
+
+.merge-tile-remove:hover { background: #fecaca; }
+
+.merge-tile-label {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--color-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 /* ---------- PDF Editor ---------- */
 
 .editor-page .tool-description { margin-bottom: 1.5rem; }

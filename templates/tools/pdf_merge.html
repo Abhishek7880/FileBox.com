@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Merge PDF — FileBox{% endblock %}
+
+{% block content %}
+<section class="tool-page" id="merge-app">
+    {% csrf_token %}
+    <div class="tool-hero tool-hero--editor">
+        <div class="tool-hero-text">
+            <a class="back-link" href="{% url 'home' %}">&larr; All tools</a>
+            <h1><span class="reveal-text">Merge PDF</span></h1>
+            <p class="tool-description">
+                Add two or more PDFs, then drag pages to reorder them or remove the ones
+                you don't want — the final layout below is exactly what gets merged.
+            </p>
+            <div class="tool-meta">
+                <span class="meta-chip meta-chip--pdf">Pdf</span>
+                <span class="meta-chip">Up to {{ tool.max_file_size_mb }} MB per file</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="tool-panel">
+        <div id="drop-zone" class="drop-zone">
+            <p>Drag &amp; drop PDFs here, or</p>
+            <label class="file-picker-btn">
+                Choose PDFs
+                <input type="file" id="file-input" accept=".pdf" multiple hidden>
+            </label>
+            <p class="hint">Add PDFs one or more at a time — pages appear below as they're added.</p>
+        </div>
+
+        <p id="merge-empty-hint" class="hint">No pages yet — add PDF files above.</p>
+        <div id="merge-grid" class="merge-grid"></div>
+
+        <button id="start-btn" class="primary-btn" disabled>Merge PDFs</button>
+
+        <div id="progress-area" class="progress-area" hidden>
+            <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+            <p id="progress-status">Queued…</p>
+        </div>
+
+        <div id="error-area" class="error-area" hidden></div>
+
+        <div id="result-area" class="result-area" hidden>
+            <h2>Done!</h2>
+            <ul id="result-files"></ul>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{% static 'js/pdf_merge.js' %}"></script>
+{% endblock %}

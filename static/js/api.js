@@ -40,8 +40,8 @@ const Api = {
         return this.request("POST", `/api/jobs/${publicId}/files`, { formData });
     },
 
-    startJob(publicId) {
-        return this.request("POST", `/api/jobs/${publicId}/start`);
+    startJob(publicId, options) {
+        return this.request("POST", `/api/jobs/${publicId}/start`, options ? { json: { options } } : {});
     },
 
     getJob(publicId) {
