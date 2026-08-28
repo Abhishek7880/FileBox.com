@@ -22,7 +22,7 @@ function initBackgroundParallax(reducedMotion) {
     const layers = document.querySelectorAll(".bg-fx__layer");
     if (!layers.length || reducedMotion) return;
 
-    const speeds = [0.06, -0.04, 0.03, -0.05];
+    const speeds = [0.06, -0.04, 0.03, -0.05, 0.045];
     let ticking = false;
 
     function apply() {

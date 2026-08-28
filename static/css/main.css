@@ -113,47 +113,58 @@ body {
 }
 
 .bg-fx__shape--1 {
-    width: 44vw;
-    height: 44vw;
-    top: -16vw;
-    left: -14vw;
-    background: linear-gradient(135deg, var(--color-orange), var(--color-gold));
+    width: 50vw;
+    height: 50vw;
+    top: -18vw;
+    left: -16vw;
+    background: var(--color-orange);
     clip-path: polygon(0% 0%, 100% 12%, 68% 100%, 0% 78%);
-    opacity: 0.5;
+    opacity: 0.92;
     animation: bg-drift-1 26s ease-in-out infinite;
 }
 
 .bg-fx__shape--2 {
-    width: 30vw;
-    height: 30vw;
-    top: 22vh;
-    right: -11vw;
+    width: 36vw;
+    height: 36vw;
+    top: 18vh;
+    right: -13vw;
     background: var(--color-lime);
     clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
-    opacity: 0.45;
+    opacity: 0.9;
     animation: bg-drift-2 30s ease-in-out infinite;
 }
 
 .bg-fx__shape--3 {
-    width: 27vw;
-    height: 27vw;
-    bottom: -9vw;
-    left: 16vw;
+    width: 32vw;
+    height: 32vw;
+    bottom: -11vw;
+    left: 14vw;
     background: var(--color-gold);
     clip-path: polygon(18% 0%, 100% 0%, 82% 100%, 0% 100%);
-    opacity: 0.4;
+    opacity: 0.9;
     animation: bg-drift-3 34s ease-in-out infinite;
 }
 
 .bg-fx__shape--4 {
-    width: 18vw;
-    height: 18vw;
-    top: 55vh;
-    left: 4vw;
+    width: 22vw;
+    height: 22vw;
+    top: 50vh;
+    left: 2vw;
     background: var(--color-primary);
     clip-path: polygon(0% 100%, 50% 0%, 100% 100%);
-    opacity: 0.14;
+    opacity: 0.85;
     animation: bg-drift-2 20s ease-in-out infinite reverse;
+}
+
+.bg-fx__shape--5 {
+    width: 20vw;
+    height: 20vw;
+    top: 4vh;
+    right: 8vw;
+    background: var(--color-teal);
+    clip-path: polygon(30% 0%, 100% 20%, 70% 100%, 0% 80%);
+    opacity: 0.85;
+    animation: bg-drift-3 24s ease-in-out infinite reverse;
 }
 
 @keyframes bg-drift-1 {
@@ -248,11 +259,9 @@ a { color: var(--color-link); }
     padding: 3rem 2.5rem;
     margin: 0.5rem 0 3rem;
     border-radius: 24px;
-    background: rgba(255, 255, 255, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.8);
-    box-shadow: var(--shadow-md);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    background: var(--color-surface);
+    border: 3px solid var(--color-primary);
+    box-shadow: var(--shadow-lg);
     overflow: hidden;
     animation: fade-up 0.5s ease both;
 }
@@ -264,7 +273,7 @@ a { color: var(--color-link); }
     border-radius: 50%;
     filter: blur(50px);
     z-index: -1;
-    opacity: 0.55;
+    opacity: 0.7;
 }
 
 .hero::before {
@@ -392,23 +401,46 @@ a { color: var(--color-link); }
     animation-delay: calc(var(--i, 0) * 60ms);
 }
 
+/* "Sticker" badge: bold saturated color, white die-cut ring, drop shadow and a
+   slight fixed tilt, rather than a flat pale circle -- meant to read like a
+   little sticker slapped onto the corner of the card. */
 .tool-icon {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 11px;
-    margin-bottom: 0.85rem;
-    background: var(--color-primary-soft);
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    margin-bottom: 0.9rem;
+    background: var(--color-primary);
+    border: 3px solid var(--color-surface);
+    box-shadow: var(--shadow-md), 0 0 0 1.5px rgba(23, 22, 15, 0.08);
+    transform: rotate(-4deg);
+    transition: transform 0.2s ease;
+}
+
+.tool-card:nth-child(even) .tool-icon { transform: rotate(4deg); }
+.tool-card:hover .tool-icon { transform: rotate(0deg) scale(1.08); }
+
+.tool-icon::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 6px;
+    width: 14px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.5);
+    transform: rotate(-30deg);
 }
 
 .tool-icon::before {
     content: "";
     display: block;
-    width: 22px;
-    height: 22px;
-    background-color: var(--color-primary);
+    width: 26px;
+    height: 26px;
+    background-color: var(--color-on-primary);
     -webkit-mask-image: var(--icon-generic);
     mask-image: var(--icon-generic);
     -webkit-mask-size: contain;
@@ -419,16 +451,16 @@ a { color: var(--color-link); }
     mask-position: center;
 }
 
-.tool-category[data-category="pdf"] .tool-icon { background: var(--cat-pdf-soft); }
-.tool-category[data-category="pdf"] .tool-icon::before { background-color: var(--cat-pdf); -webkit-mask-image: var(--icon-pdf); mask-image: var(--icon-pdf); }
-.tool-category[data-category="image"] .tool-icon { background: var(--cat-image-soft); }
-.tool-category[data-category="image"] .tool-icon::before { background-color: var(--cat-image); -webkit-mask-image: var(--icon-image); mask-image: var(--icon-image); }
-.tool-category[data-category="ocr"] .tool-icon { background: var(--cat-ocr-soft); }
-.tool-category[data-category="ocr"] .tool-icon::before { background-color: var(--cat-ocr); -webkit-mask-image: var(--icon-ocr); mask-image: var(--icon-ocr); }
-.tool-category[data-category="office"] .tool-icon { background: var(--cat-office-soft); }
-.tool-category[data-category="office"] .tool-icon::before { background-color: var(--cat-office); -webkit-mask-image: var(--icon-office); mask-image: var(--icon-office); }
-.tool-category[data-category="general"] .tool-icon { background: var(--cat-general-soft); }
-.tool-category[data-category="general"] .tool-icon::before { background-color: var(--cat-general); -webkit-mask-image: var(--icon-general); mask-image: var(--icon-general); }
+.tool-category[data-category="pdf"] .tool-icon { background: var(--cat-pdf); }
+.tool-category[data-category="pdf"] .tool-icon::before { background-color: #fff; -webkit-mask-image: var(--icon-pdf); mask-image: var(--icon-pdf); }
+.tool-category[data-category="image"] .tool-icon { background: var(--cat-image); }
+.tool-category[data-category="image"] .tool-icon::before { background-color: #fff; -webkit-mask-image: var(--icon-image); mask-image: var(--icon-image); }
+.tool-category[data-category="ocr"] .tool-icon { background: var(--cat-ocr); }
+.tool-category[data-category="ocr"] .tool-icon::before { background-color: #fff; -webkit-mask-image: var(--icon-ocr); mask-image: var(--icon-ocr); }
+.tool-category[data-category="office"] .tool-icon { background: var(--cat-office); }
+.tool-category[data-category="office"] .tool-icon::before { background-color: #fff; -webkit-mask-image: var(--icon-office); mask-image: var(--icon-office); }
+.tool-category[data-category="general"] .tool-icon { background: var(--cat-general); }
+.tool-category[data-category="general"] .tool-icon::before { background-color: #17160f; -webkit-mask-image: var(--icon-general); mask-image: var(--icon-general); }
 
 .tool-card::before {
     content: "";
