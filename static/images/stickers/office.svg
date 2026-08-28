@@ -1,21 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
   <defs>
     <linearGradient id="officeBody" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffc633"/>
-      <stop offset="1" stop-color="#e8a900"/>
+      <stop offset="0" stop-color="#ffd15c"/>
+      <stop offset="0.55" stop-color="#e8a900"/>
+      <stop offset="1" stop-color="#c69100"/>
     </linearGradient>
+    <radialGradient id="officeSheen" cx="0.35" cy="0.22" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <ellipse cx="24" cy="112" rx="16" ry="30" fill="#ffffff" opacity="0.55" transform="rotate(24 24 112)"/>
-  <ellipse cx="176" cy="112" rx="16" ry="30" fill="#ffffff" opacity="0.55" transform="rotate(-24 176 112)"/>
-  <rect x="20" y="20" width="160" height="160" rx="42" fill="#ffffff"/>
-  <rect x="27" y="27" width="146" height="146" rx="36" fill="url(#officeBody)"/>
-  <rect x="128" y="130" width="44" height="32" rx="6" fill="#ffffff"/>
-  <rect x="142" y="122" width="16" height="10" rx="3" fill="#ffffff"/>
-  <ellipse cx="66" cy="122" rx="12" ry="8" fill="#ffffff" opacity="0.5"/>
-  <ellipse cx="134" cy="122" rx="12" ry="8" fill="#ffffff" opacity="0.5"/>
-  <circle cx="76" cy="97" r="11" fill="#ffffff"/>
-  <circle cx="124" cy="97" r="11" fill="#ffffff"/>
-  <circle cx="78" cy="99" r="4.5" fill="#17160f"/>
-  <circle cx="126" cy="99" r="4.5" fill="#17160f"/>
-  <path d="M78 126 Q100 142 122 126" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <ellipse cx="100" cy="184" rx="52" ry="10" fill="#17160f" opacity="0.12"/>
+  <ellipse cx="24" cy="114" rx="16" ry="30" fill="#ffe6ad" opacity="0.85" transform="rotate(24 24 114)"/>
+  <ellipse cx="176" cy="114" rx="16" ry="30" fill="#ffe6ad" opacity="0.85" transform="rotate(-24 176 114)"/>
+  <rect x="18" y="18" width="164" height="164" rx="44" fill="#ffffff"/>
+  <rect x="26" y="26" width="148" height="148" rx="38" fill="url(#officeBody)"/>
+  <rect x="26" y="26" width="148" height="148" rx="38" fill="url(#officeSheen)"/>
+  <rect x="126" y="130" width="46" height="34" rx="7" fill="#ffffff"/>
+  <rect x="141" y="121" width="16" height="11" rx="3" fill="#ffffff"/>
+  <line x1="133" y1="145" x2="165" y2="145" stroke="#e8a900" stroke-width="2.5" opacity="0.5"/>
+  <line x1="133" y1="153" x2="158" y2="153" stroke="#e8a900" stroke-width="2.5" opacity="0.5"/>
+  <ellipse cx="66" cy="123" rx="12" ry="7.5" fill="#ffffff" opacity="0.45"/>
+  <ellipse cx="134" cy="123" rx="12" ry="7.5" fill="#ffffff" opacity="0.45"/>
+  <ellipse cx="76" cy="98" rx="11" ry="12" fill="#ffffff"/>
+  <ellipse cx="124" cy="98" rx="11" ry="12" fill="#ffffff"/>
+  <circle cx="78" cy="101" r="4.6" fill="#17160f"/>
+  <circle cx="126" cy="101" r="4.6" fill="#17160f"/>
+  <circle cx="80.5" cy="98.5" r="1.6" fill="#ffffff"/>
+  <circle cx="128.5" cy="98.5" r="1.6" fill="#ffffff"/>
+  <path d="M79 127 Q100 143 121 127" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round"/>
 </svg>
