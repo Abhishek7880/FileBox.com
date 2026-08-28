@@ -403,6 +403,20 @@ a { color: var(--color-link); }
     animation-delay: calc(var(--i, 0) * 60ms);
 }
 
+/* Every 3rd card goes dark, echoing the reference's mixed light/dark card
+   strip instead of an all-white grid. */
+.tool-card:nth-child(3n) {
+    background: #17160f;
+    border-color: #17160f;
+}
+
+.tool-card:nth-child(3n) h3,
+.tool-card:nth-child(3n) p {
+    color: #f2f0e6;
+}
+
+.tool-card:nth-child(3n) p { color: #a8a79b; }
+
 /* "Sticker" badge: bold saturated color, white die-cut ring, drop shadow and a
    slight fixed tilt, rather than a flat pale circle -- meant to read like a
    little sticker slapped onto the corner of the card. */
@@ -411,15 +425,16 @@ a { color: var(--color-link); }
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
+    width: 68px;
+    height: 68px;
+    border-radius: 20px;
     margin-bottom: 0.9rem;
     background: var(--color-primary);
     border: 3px solid var(--color-surface);
     box-shadow: var(--shadow-md), 0 0 0 1.5px rgba(23, 22, 15, 0.08);
     transform: rotate(-4deg);
     transition: transform 0.2s ease;
+    overflow: hidden;
 }
 
 .tool-card:nth-child(even) .tool-icon { transform: rotate(4deg); }
@@ -428,14 +443,58 @@ a { color: var(--color-link); }
 .tool-icon::after {
     content: "";
     position: absolute;
-    top: 4px;
-    left: 6px;
-    width: 14px;
-    height: 6px;
+    top: 6px;
+    left: 8px;
+    width: 20px;
+    height: 8px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.45);
     transform: rotate(-30deg);
 }
+
+/* A simple, original friendly-blob face (two dot eyes + a curved smile) sits
+   on top of the category icon glyph, giving the sticker a bit of character
+   without imitating any particular illustrated mascot. */
+.tool-icon-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    z-index: 1;
+}
+
+.tool-icon-eye {
+    position: absolute;
+    top: 22px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 0 1.5px rgba(23, 22, 15, 0.15);
+}
+
+.tool-icon-eye:first-child { left: 20px; }
+.tool-icon-eye:nth-child(2) { left: 38px; }
+
+.tool-icon-mouth {
+    position: absolute;
+    top: 36px;
+    left: 24px;
+    width: 18px;
+    height: 9px;
+    border-radius: 0 0 18px 18px;
+    background: transparent;
+    border-bottom: 3px solid rgba(255, 255, 255, 0.9);
+    border-left: 3px solid transparent;
+    border-right: 3px solid transparent;
+}
+
+/* The face is the sticker's whole visual identity now -- showing the abstract
+   category glyph underneath it as well just looked cluttered. */
+.tool-icon::before { display: none; }
 
 .tool-icon::before {
     content: "";
