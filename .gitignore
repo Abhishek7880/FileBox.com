@@ -12,3 +12,8 @@ db.sqlite3
 .coverage
 htmlcov/
 .claude/
+
+# Scratch space for reference images the user drops in locally -- never
+# committed, since these are often reference/inspiration images without
+# clear rights to redistribute in the repo.
+static/images/custom-stickers/
