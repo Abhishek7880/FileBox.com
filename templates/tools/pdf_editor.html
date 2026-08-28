@@ -6,13 +6,17 @@
 {% block content %}
 <section class="editor-page" id="editor-app">
     {% csrf_token %}
-    <a class="back-link" href="{% url 'home' %}">&larr; All tools</a>
-    <h1><span class="reveal-text">PDF Editor</span></h1>
-    <p class="tool-description">
-        Add text, images, shapes, drawings, highlights, links and signatures — or click
-        existing text to edit it in place, automatically matched to its detected font,
-        size and color.
-    </p>
+    <div class="tool-hero tool-hero--editor">
+        <div class="tool-hero-text">
+            <a class="back-link" href="{% url 'home' %}">&larr; All tools</a>
+            <h1><span class="reveal-text">PDF Editor</span></h1>
+            <p class="tool-description">
+                Add text, images, shapes, drawings, highlights, links and signatures — or click
+                existing text to edit it in place, automatically matched to its detected font,
+                size and color.
+            </p>
+        </div>
+    </div>
 
     <div id="editor-upload" class="tool-panel">
         <div id="drop-zone" class="drop-zone">
