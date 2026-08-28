@@ -15,14 +15,14 @@ document.addEventListener("DOMContentLoaded", () => {
 /* ---------------- Scroll parallax on the background blobs ---------------- */
 
 function initBackgroundParallax(reducedMotion) {
-    // Parallax is applied to the wrapper .bg-fx__layer, not .bg-fx__blob itself --
-    // the blob already has a CSS `animation` driving its own transform (the idle
+    // Parallax is applied to the wrapper .bg-fx__layer, not .bg-fx__shape itself --
+    // the shape already has a CSS `animation` driving its own transform (the idle
     // drift), and an animation's transform always wins over one set from JS, so
-    // setting scroll offset directly on the blob would have no visible effect.
+    // setting scroll offset directly on the shape would have no visible effect.
     const layers = document.querySelectorAll(".bg-fx__layer");
     if (!layers.length || reducedMotion) return;
 
-    const speeds = [0.06, -0.04, 0.03];
+    const speeds = [0.06, -0.04, 0.03, -0.05];
     let ticking = false;
 
     function apply() {
