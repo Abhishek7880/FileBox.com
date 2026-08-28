@@ -7,7 +7,6 @@ document.addEventListener("DOMContentLoaded", () => {
     initBackgroundParallax(reducedMotion);
 
     if (!reducedMotion && finePointer) {
-        initCustomCursor();
         initMagneticButtons();
     }
 });
@@ -93,47 +92,6 @@ function initTypographyReveal(reducedMotion) {
 
         requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("is-visible")));
     });
-}
-
-/* ---------------- Custom reactive cursor ---------------- */
-
-function initCustomCursor() {
-    const dot = document.createElement("div");
-    dot.className = "cursor-dot";
-    const ring = document.createElement("div");
-    ring.className = "cursor-ring";
-    document.body.append(dot, ring);
-    document.body.classList.add("custom-cursor-active");
-
-    let mouseX = -100;
-    let mouseY = -100;
-    let ringX = -100;
-    let ringY = -100;
-
-    window.addEventListener("mousemove", (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        dot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
-    });
-
-    function animateRing() {
-        ringX += (mouseX - ringX) * 0.18;
-        ringY += (mouseY - ringY) * 0.18;
-        ring.style.transform = `translate(${ringX}px, ${ringY}px)`;
-        requestAnimationFrame(animateRing);
-    }
-    animateRing();
-
-    const hoverSelector = "a, button, .tool-card, input, select, .file-picker-btn";
-    document.addEventListener("mouseover", (e) => {
-        if (e.target.closest && e.target.closest(hoverSelector)) ring.classList.add("cursor-ring--active");
-    });
-    document.addEventListener("mouseout", (e) => {
-        if (e.target.closest && e.target.closest(hoverSelector)) ring.classList.remove("cursor-ring--active");
-    });
-
-    document.addEventListener("mouseleave", () => { dot.style.opacity = "0"; ring.style.opacity = "0"; });
-    document.addEventListener("mouseenter", () => { dot.style.opacity = "1"; ring.style.opacity = "1"; });
 }
 
 /* ---------------- Magnetic buttons ---------------- */

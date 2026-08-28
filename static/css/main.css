@@ -1306,58 +1306,6 @@ a { color: var(--color-link); }
 
 .reveal-text.is-visible .reveal-char { opacity: 1; transform: translateY(0) rotate(0deg); }
 
-/* ---------- Custom reactive cursor (desktop pointer only; disabled inside the PDF editor) ---------- */
-
-.cursor-dot, .cursor-ring {
-    position: fixed;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-    z-index: 9999;
-    transform: translate(-100px, -100px);
-    transition: opacity 0.2s ease;
-}
-
-.cursor-dot {
-    width: 8px;
-    height: 8px;
-    margin: -4px 0 0 -4px;
-    background: var(--color-orange);
-    border-radius: 50%;
-}
-
-.cursor-ring {
-    width: 36px;
-    height: 36px;
-    margin: -18px 0 0 -18px;
-    border: 1.5px solid var(--color-primary);
-    border-radius: 50%;
-    transition: width 0.2s ease, height 0.2s ease, margin 0.2s ease, border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
-}
-
-.cursor-ring--active {
-    width: 56px;
-    height: 56px;
-    margin: -28px 0 0 -28px;
-    background: var(--color-orange-soft);
-    border-color: var(--color-orange);
-}
-
-body.custom-cursor-active { cursor: none; }
-body.custom-cursor-active a,
-body.custom-cursor-active button,
-body.custom-cursor-active .tool-card { cursor: none; }
-
-/* Precision editing needs the real cursor — never hide it inside the PDF editor. */
-body.custom-cursor-active .editor-page,
-body.custom-cursor-active .editor-page *,
-body.custom-cursor-active input,
-body.custom-cursor-active textarea,
-body.custom-cursor-active select,
-body.custom-cursor-active [contenteditable="true"] {
-    cursor: auto;
-}
-
 /* ---------- Responsive ---------- */
 
 @media (max-width: 640px) {
@@ -1368,6 +1316,3 @@ body.custom-cursor-active [contenteditable="true"] {
     .editor-toolbar { position: static; }
 }
 
-@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
-    .cursor-dot, .cursor-ring { display: none; }
-}
