@@ -1,62 +1,55 @@
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-    /* ---- Flat, black-outlined, sticker-book design language (Slush-inspired) ---- */
-    --color-bg: #ffffff;
+    /* ---- Simple, classic, black + bright-yellow design language ---- */
+    --color-bg: #f8f9fb;
     --color-surface: #ffffff;
-    --color-text: #000000;
-    --color-muted: #55534a;
-    --color-border: #000000;
-    --color-primary: #000000;
-    --color-primary-2: #000000;
-    --color-primary-hover: #1a1a1a;
-    --color-primary-soft: #f2f2f2;
+    --color-text: #16181d;
+    --color-muted: #667085;
+    --color-border: #e3e5ea;
+    --color-primary: #16181d;
+    --color-primary-2: #2a2d35;
+    --color-primary-hover: #000000;
+    --color-primary-soft: #fff6d8;
     --color-on-primary: #ffffff;
-    --color-link: #5c4ade;
+    --color-accent: #ffc700;
+    --color-accent-soft: #fff6d8;
+    --color-link: #8a6a00;
     --color-error: #dc2626;
     --color-error-soft: #fef2f2;
     --color-success: #1f8a4c;
     --color-success-soft: #eafaf0;
-    --radius: 28px;
-    --radius-sm: 14px;
-    /* Elevation comes from black outlines and flat color bands, not shadows. */
-    --shadow-sm: none;
-    --shadow-md: none;
-    --shadow-lg: none;
-    --font-display: "Anton", "Arial Narrow", sans-serif;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+    --shadow-md: 0 6px 16px rgba(16, 24, 40, 0.08);
+    --shadow-lg: 0 16px 32px rgba(16, 24, 40, 0.12);
+    --font-display: "Inter", "Segoe UI", sans-serif;
     --font-body: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
-    /* Slush reference palette */
-    --slush-blue: #4da2ff;
-    --slush-mint: #55db9c;
-    --slush-lavender: #e9ccff;
-    --slush-ember: #fb4903;
-    --slush-sunburst: #ffd731;
-    --slush-violet: #5c4ade;
-    --slush-sky: #dceeff;
-    --slush-concrete: #cccccc;
+    /* Legacy aliases kept so the tool-detail "scene" illustrations (unchanged
+       in this pass) still render in on-brand colors. */
+    --color-orange: #ffc700;
+    --color-orange-soft: #fff6d8;
+    --color-lime: #16181d;
+    --color-lime-soft: #f0f1f4;
+    --color-gold: #ffc700;
+    --color-gold-soft: #fff6d8;
+    --color-teal: #16181d;
+    --color-teal-soft: #f0f1f4;
 
-    /* Legacy aliases so the tool-detail "scene" illustrations (untouched in this
-       pass) still pick up on-brand colors instead of the old orange/lime/gold. */
-    --color-orange: var(--slush-ember);
-    --color-orange-soft: #ffe3d6;
-    --color-lime: var(--slush-mint);
-    --color-lime-soft: #d8f7e7;
-    --color-gold: var(--slush-sunburst);
-    --color-gold-soft: #fff6d2;
-    --color-teal: var(--slush-violet);
-    --color-teal-soft: #e5e0fb;
-
-    --cat-pdf: var(--slush-ember);
-    --cat-pdf-soft: #ffe3d6;
-    --cat-image: var(--slush-mint);
-    --cat-image-soft: #d8f7e7;
-    --cat-ocr: var(--slush-violet);
-    --cat-ocr-soft: #e5e0fb;
-    --cat-office: var(--slush-sunburst);
-    --cat-office-soft: #fff6d2;
-    --cat-general: var(--slush-lavender);
-    --cat-general-soft: #f5e9ff;
+    /* Categories no longer get their own hue -- one consistent black +
+       yellow identity everywhere, differentiated only by label/icon. */
+    --cat-pdf: var(--color-accent);
+    --cat-pdf-soft: var(--color-accent-soft);
+    --cat-image: var(--color-accent);
+    --cat-image-soft: var(--color-accent-soft);
+    --cat-ocr: var(--color-accent);
+    --cat-ocr-soft: var(--color-accent-soft);
+    --cat-office: var(--color-accent);
+    --cat-office-soft: var(--color-accent-soft);
+    --cat-general: var(--color-accent);
+    --cat-general-soft: var(--color-accent-soft);
 
     --icon-generic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z'/%3E%3C/svg%3E");
     --icon-pdf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 2a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6H6zm7 1.5L18.5 9H14a1 1 0 01-1-1V3.5zM8 13h1.5a1.75 1.75 0 010 3.5H8V13zm1.5 2.5a.75.75 0 000-1.5H9v1.5h.5zM12 13h1.4c1 0 1.6.7 1.6 1.75S14.4 16.5 13.4 16.5H13v1H12v-4.5zm1 2.5h.4c.4 0 .6-.3.6-.75s-.2-.75-.6-.75H13v1.5zM16 13h2.5v1H17v.75h1.3v1H17V17h-1v-4z'/%3E%3C/svg%3E");
@@ -115,128 +108,58 @@ body {
     will-change: transform;
 }
 
-/* The old faceted color-block collage is retired -- the flat, alternating
-   section bands (see .hero / .tool-category) now carry that job instead,
-   matching the reference's "paper pinned to a pale wall" look rather than a
-   busy rotating shape backdrop. */
+/* The decorative shape collage is retired in favor of a plain, calm page
+   background -- .bg-fx / .bg-fx__layer stay in the DOM (effects.js still
+   references them) but render nothing. */
 .bg-fx__shape {
     display: none;
 }
 
-.bg-fx__shape--1 {
-    width: 50vw;
-    height: 50vw;
-    top: -18vw;
-    left: -16vw;
-    background: var(--color-orange);
-    clip-path: polygon(0% 0%, 100% 12%, 68% 100%, 0% 78%);
-    opacity: 0.92;
-    animation: bg-drift-1 26s ease-in-out infinite;
-}
-
-.bg-fx__shape--2 {
-    width: 36vw;
-    height: 36vw;
-    top: 18vh;
-    right: -13vw;
-    background: var(--color-lime);
-    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
-    opacity: 0.9;
-    animation: bg-drift-2 30s ease-in-out infinite;
-}
-
-.bg-fx__shape--3 {
-    width: 32vw;
-    height: 32vw;
-    bottom: -11vw;
-    left: 14vw;
-    background: var(--color-gold);
-    clip-path: polygon(18% 0%, 100% 0%, 82% 100%, 0% 100%);
-    opacity: 0.9;
-    animation: bg-drift-3 34s ease-in-out infinite;
-}
-
-.bg-fx__shape--4 {
-    width: 22vw;
-    height: 22vw;
-    top: 50vh;
-    left: 2vw;
-    background: var(--color-primary);
-    clip-path: polygon(0% 100%, 50% 0%, 100% 100%);
-    opacity: 0.85;
-    animation: bg-drift-2 20s ease-in-out infinite reverse;
-}
-
-.bg-fx__shape--5 {
-    width: 20vw;
-    height: 20vw;
-    top: 4vh;
-    right: 8vw;
-    background: var(--color-gold);
-    clip-path: polygon(30% 0%, 100% 20%, 70% 100%, 0% 80%);
-    opacity: 0.85;
-    animation: bg-drift-3 24s ease-in-out infinite reverse;
-}
-
-@keyframes bg-drift-1 {
-    0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
-    50% { transform: translate(3vw, 2vh) rotate(6deg) scale(1.06); }
-}
-
-@keyframes bg-drift-2 {
-    0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
-    50% { transform: translate(-2.5vw, 3vh) rotate(-8deg) scale(1.08); }
-}
-
-@keyframes bg-drift-3 {
-    0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
-    50% { transform: translate(2.5vw, -2.5vh) rotate(5deg) scale(1.05); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .bg-fx__shape { animation: none; }
-}
-
-h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: 0.01em; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; }
 
 a { color: var(--color-link); }
 
 /* ---------- Header / Footer ---------- */
 
-/* A floating pill nav -- black outline, white fill, sitting above the flat
-   color bands -- rather than a dark full-width bar. */
 .site-header {
     position: sticky;
-    top: 1rem;
+    top: 0;
     z-index: 10;
     display: flex;
     align-items: center;
     gap: 1rem;
-    width: fit-content;
-    max-width: calc(100% - 2rem);
-    margin: 1rem auto 0;
-    padding: 0.7rem 1.5rem;
+    padding: 1.1rem 2rem;
     background: var(--color-surface);
-    border: 2px solid var(--color-border);
-    border-radius: 999px;
+    border-bottom: 1px solid var(--color-border);
     flex-wrap: wrap;
 }
 
-.site-header::after { content: none; }
-
 .brand {
+    position: relative;
     font-family: var(--font-display);
-    font-weight: 400;
-    font-size: 1.5rem;
-    letter-spacing: 0.01em;
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: -0.01em;
     text-decoration: none;
     color: var(--color-text);
+    padding-right: 0.6rem;
+}
+
+.brand::after {
+    content: "";
+    position: absolute;
+    top: 0.15em;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--color-accent);
 }
 
 .tagline {
     margin: 0;
     color: var(--color-muted);
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     padding-left: 1rem;
     border-left: 1px solid var(--color-border);
 }
@@ -248,38 +171,25 @@ a { color: var(--color-link); }
     padding: 2.5rem 1.5rem 5rem;
 }
 
-/* .hero and .tool-category break out of this max-width to form full-bleed
-   color bands (see their rules below); everything else stays inside it. */
-
 .site-footer {
     text-align: center;
-    color: #cfcfcf;
+    color: var(--color-muted);
     font-size: 0.85rem;
     padding: 2rem 1.5rem;
-    background: var(--color-text);
-    border-top: none;
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
 }
 
 /* ---------- Hero ---------- */
 
-/* Full-bleed flat color band -- breaks out of .site-main's max-width via the
-   50vw negative-margin trick, then re-centers its own content at the same
-   1080px column so it lines up with the cards below. */
 .hero {
     position: relative;
-    left: 50%;
-    right: 50%;
-    width: 100vw;
-    margin-left: -50vw;
-    margin-right: -50vw;
-    padding: 4.5rem 1.5rem 3.75rem;
-    margin-top: 0;
-    margin-bottom: 0;
-    border-radius: 0;
-    background: var(--slush-sky);
-    border: none;
-    box-shadow: none;
-    overflow: visible;
+    padding: 2.5rem 2.5rem;
+    margin: 0.5rem 0 2.5rem;
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
     animation: fade-up 0.5s ease both;
 }
 
@@ -289,20 +199,18 @@ a { color: var(--color-link); }
 }
 
 .hero h1 {
-    margin: 0 0 0.75rem;
+    margin: 0 0 0.5rem;
     font-family: var(--font-display);
-    font-weight: 400;
-    text-transform: uppercase;
-    font-size: clamp(2.75rem, 7vw, 5.25rem);
-    line-height: 0.85;
-    letter-spacing: 0;
+    font-weight: 800;
+    font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
 }
 
 .hero p {
-    color: var(--color-text);
-    opacity: 0.7;
+    color: var(--color-muted);
     margin: 0;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     max-width: 46ch;
 }
 
@@ -327,18 +235,18 @@ a { color: var(--color-link); }
     width: 100%;
     font-family: var(--font-body);
     font-size: 1rem;
-    padding: 0.85rem 1.1rem 0.85rem 2.75rem;
-    border: 2px solid var(--color-border);
-    border-radius: 999px;
+    padding: 0.75rem 1rem 0.75rem 2.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
     background: var(--color-surface);
-    box-shadow: none;
-    transition: border-color 0.15s ease;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .search-bar input[type="search"]:focus {
     outline: none;
-    border-color: var(--color-text);
-    box-shadow: 0 0 0 3px var(--slush-blue);
+    border-color: var(--color-link);
+    box-shadow: 0 0 0 3px var(--color-primary-soft);
 }
 
 .search-bar input[type="search"]::-webkit-search-cancel-button { cursor: pointer; }
@@ -351,30 +259,14 @@ a { color: var(--color-link); }
 
 /* ---------- Tool categories & cards ---------- */
 
-/* Full-bleed flat band per category, cycling the same three section colors
-   as the reference (sky wash / white / concrete gray). Both children are
-   independently centered at the same 1080px width, so they line up despite
-   the section itself spanning the full viewport. */
 .tool-category {
-    position: relative;
-    left: 50%;
-    right: 50%;
-    width: 100vw;
-    margin-left: -50vw;
-    margin-right: -50vw;
-    margin-bottom: 0;
-    padding: 3rem 1.5rem;
+    margin-bottom: 2.5rem;
 }
 
-.tool-category:nth-of-type(3n+1) { background: var(--slush-sky); }
-.tool-category:nth-of-type(3n+2) { background: var(--color-surface); }
-.tool-category:nth-of-type(3n) { background: var(--slush-concrete); }
-
 .tool-category h2 {
-    text-transform: uppercase;
-    max-width: 1080px;
-    margin: 0 auto 1.25rem;
-    font-size: 1.6rem;
+    text-transform: capitalize;
+    margin: 0 0 1rem;
+    font-size: 1.2rem;
     display: flex;
     align-items: center;
     gap: 0.6rem;
@@ -383,11 +275,10 @@ a { color: var(--color-link); }
 
 .tool-category h2::before {
     content: "";
-    width: 12px;
-    height: 12px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: var(--color-primary);
-    border: 2px solid var(--color-border);
 }
 
 .tool-category[data-category="pdf"] h2::before { background: var(--cat-pdf); }
@@ -397,26 +288,22 @@ a { color: var(--color-link); }
 .tool-category[data-category="general"] h2::before { background: var(--cat-general); }
 
 .tool-grid {
-    max-width: 1080px;
-    margin: 0 auto;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: 1.1rem;
 }
 
-/* Flat, hand-cut-sticker card: white surface, solid black outline, no
-   shadow/gradient -- elevation on hover comes from a plain lift, not a blur. */
 .tool-card {
     position: relative;
     display: block;
     background: var(--color-surface);
-    border: 2px solid var(--color-border);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius);
     padding: 1.35rem 1.35rem 1.15rem;
     text-decoration: none;
     color: inherit;
-    box-shadow: none;
-    transition: transform 0.2s cubic-bezier(.2,.8,.2,1);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s cubic-bezier(.2,.8,.2,1), box-shadow 0.2s ease, border-color 0.2s ease;
     overflow: hidden;
     animation: fade-up 0.45s ease both;
     animation-delay: calc(var(--i, 0) * 60ms);
@@ -426,67 +313,97 @@ a { color: var(--color-link); }
     position: absolute;
     top: 0.85rem;
     right: 0.85rem;
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--color-surface);
-    border: 2px solid var(--color-border);
-    color: var(--color-text);
-    transition: background 0.15s ease, color 0.15s ease;
+    background: var(--color-primary-soft);
+    color: var(--color-muted);
+    transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
     z-index: 2;
 }
 
 .tool-card-corner svg { width: 14px; height: 14px; }
 
 .tool-card:hover .tool-card-corner {
-    background: var(--color-text);
+    background: var(--color-primary);
     color: var(--color-on-primary);
+    transform: translateX(2px);
 }
 
-/* Category-tinted pill tag instead of a plain uppercase label. */
 .tool-card-eyebrow {
     display: inline-block;
     font-size: 0.7rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--color-text);
+    letter-spacing: 0.06em;
+    color: var(--color-muted);
+    margin-bottom: 0.6rem;
+}
+
+/* Simple monochrome icon badge (a soft category-tinted square with a plain
+   line icon) in place of illustrated mascot art. */
+.tool-icon-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
     background: var(--color-primary-soft);
-    border: 1.5px solid var(--color-border);
-    border-radius: 999px;
-    padding: 0.2rem 0.65rem;
-    margin-bottom: 0.75rem;
-}
-
-.tool-category[data-category="pdf"] .tool-card-eyebrow { background: var(--cat-pdf-soft); }
-.tool-category[data-category="image"] .tool-card-eyebrow { background: var(--cat-image-soft); }
-.tool-category[data-category="ocr"] .tool-card-eyebrow { background: var(--cat-ocr-soft); }
-.tool-category[data-category="office"] .tool-card-eyebrow { background: var(--cat-office-soft); }
-.tool-category[data-category="general"] .tool-card-eyebrow { background: var(--cat-general-soft); }
-
-.tool-icon {
-    display: block;
-    width: 68px;
-    height: 68px;
     margin-bottom: 0.9rem;
-    object-fit: contain;
-    filter: none;
-    transform: rotate(-4deg);
-    transition: transform 0.2s ease;
 }
 
-.tool-card:nth-child(even) .tool-icon { transform: rotate(4deg); }
-.tool-card:hover .tool-icon { transform: rotate(0deg) scale(1.08); }
+.tool-icon-glyph {
+    width: 22px;
+    height: 22px;
+    background-color: var(--color-text);
+    -webkit-mask-image: var(--icon-generic);
+    mask-image: var(--icon-generic);
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+}
+
+/* Badge stays yellow-tinted for all categories; the glyph itself stays
+   black on top of it for legible black-on-yellow contrast. */
+.tool-category[data-category="pdf"] .tool-icon-glyph { -webkit-mask-image: var(--icon-pdf); mask-image: var(--icon-pdf); }
+.tool-category[data-category="image"] .tool-icon-glyph { -webkit-mask-image: var(--icon-image); mask-image: var(--icon-image); }
+.tool-category[data-category="ocr"] .tool-icon-glyph { -webkit-mask-image: var(--icon-ocr); mask-image: var(--icon-ocr); }
+.tool-category[data-category="office"] .tool-icon-glyph { -webkit-mask-image: var(--icon-office); mask-image: var(--icon-office); }
+.tool-category[data-category="general"] .tool-icon-glyph { -webkit-mask-image: var(--icon-general); mask-image: var(--icon-general); }
+
+.tool-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--color-primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+
+.tool-category[data-category="pdf"] .tool-card::before { background: var(--cat-pdf); }
+.tool-category[data-category="image"] .tool-card::before { background: var(--cat-image); }
+.tool-category[data-category="ocr"] .tool-card::before { background: var(--cat-ocr); }
+.tool-category[data-category="office"] .tool-card::before { background: var(--cat-office); }
+.tool-category[data-category="general"] .tool-card::before { background: var(--cat-general); }
 
 .tool-card:hover, .tool-card:focus-visible {
-    transform: translateY(-4px);
-    box-shadow: none;
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-border);
 }
 
-.tool-card h3 { margin: 0 0 0.35rem; font-size: 1.05rem; text-transform: uppercase; }
+.tool-card:hover::before, .tool-card:focus-visible::before { transform: scaleX(1); }
+
+.tool-card h3 { margin: 0 0 0.35rem; font-size: 1.05rem; }
 .tool-card p { margin: 0; color: var(--color-muted); font-size: 0.9rem; }
 
 /* ---------- Tool detail page ---------- */
@@ -972,7 +889,7 @@ a { color: var(--color-link); }
 }
 
 .primary-btn:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, button:focus-visible {
-    outline: 3px solid var(--slush-blue);
+    outline: 3px solid var(--color-accent);
     outline-offset: 2px;
 }
 
@@ -982,14 +899,14 @@ a { color: var(--color-link); }
 
 .progress-bar {
     background: var(--color-primary-soft);
-    border: 2px solid var(--color-border);
+    border: 1px solid var(--color-border);
     border-radius: 999px;
     height: 10px;
     overflow: hidden;
 }
 
 .progress-fill {
-    background: var(--slush-ember);
+    background: var(--color-link);
     height: 100%;
     width: 0%;
     border-radius: 999px;
@@ -1207,7 +1124,7 @@ a { color: var(--color-link); }
 
 .modal-content {
     background: var(--color-surface);
-    border: 2px solid var(--color-border);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius);
     padding: 1.5rem;
     box-shadow: var(--shadow-lg);
