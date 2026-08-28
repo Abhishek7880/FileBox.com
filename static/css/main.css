@@ -417,6 +417,47 @@ a { color: var(--color-link); }
 
 .tool-card:nth-child(3n) p { color: #a8a79b; }
 
+.tool-card-corner {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(23, 22, 15, 0.06);
+    color: var(--color-muted);
+    transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    z-index: 2;
+}
+
+.tool-card-corner svg { width: 14px; height: 14px; }
+
+.tool-card:hover .tool-card-corner {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    transform: translateX(2px);
+}
+
+.tool-card:nth-child(3n) .tool-card-corner {
+    background: rgba(255, 255, 255, 0.12);
+    color: #d8d6c8;
+}
+
+.tool-card-eyebrow {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-muted);
+    margin-bottom: 0.5rem;
+}
+
+.tool-card:nth-child(3n) .tool-card-eyebrow { color: #a8a79b; }
+
 /* "Sticker" badge: bold saturated color, white die-cut ring, drop shadow and a
    slight fixed tilt, rather than a flat pale circle -- meant to read like a
    little sticker slapped onto the corner of the card. */
@@ -439,6 +480,34 @@ a { color: var(--color-link); }
 
 .tool-card:nth-child(even) .tool-icon { transform: rotate(4deg); }
 .tool-card:hover .tool-icon { transform: rotate(0deg) scale(1.08); }
+
+/* Dark cards get a big, centered mascot up top instead of a small corner
+   badge -- closer to how the reference gives its dark cards a large,
+   prominent character illustration. */
+.tool-card:nth-child(3n) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-top: 1.75rem;
+}
+
+.tool-card:nth-child(3n) .tool-card-eyebrow,
+.tool-card:nth-child(3n) h3,
+.tool-card:nth-child(3n) p { align-self: stretch; }
+
+.tool-card:nth-child(3n) .tool-icon {
+    width: 108px;
+    height: 108px;
+    border-radius: 30px;
+    margin-bottom: 1.1rem;
+}
+
+.tool-card:nth-child(3n) .tool-icon-eye { width: 11px; height: 11px; top: 36px; }
+.tool-card:nth-child(3n) .tool-icon-eye:first-child { left: 32px; }
+.tool-card:nth-child(3n) .tool-icon-eye:nth-child(2) { left: 62px; }
+.tool-card:nth-child(3n) .tool-icon-mouth { top: 58px; left: 38px; width: 28px; height: 14px; border-width: 4px; }
+.tool-card:nth-child(3n) .tool-icon::after { top: 10px; left: 14px; width: 30px; height: 12px; }
 
 .tool-icon::after {
     content: "";
