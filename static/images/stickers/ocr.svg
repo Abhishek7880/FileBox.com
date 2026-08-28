@@ -18,9 +18,9 @@
   <rect x="24" y="24" width="152" height="152" rx="44" fill="url(#rim)"/>
   <rect x="24" y="24" width="152" height="152" rx="44" fill="url(#sh)"/>
   <ellipse cx="54" cy="48" rx="12" ry="7" fill="#ffffff" opacity="0.6" transform="rotate(-25 54 48)"/>
-  <circle cx="146" cy="134" r="18" fill="none" stroke="#ffffff" stroke-width="5.5"/>
-  <circle cx="146" cy="134" r="18" fill="none" stroke="#e8a900" stroke-width="2" opacity="0.6"/>
-  <line x1="159" y1="147" x2="173" y2="161" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round"/>
+  <circle cx="146" cy="44" r="18" fill="none" stroke="#ffffff" stroke-width="5.5"/>
+  <circle cx="146" cy="44" r="18" fill="none" stroke="#e8a900" stroke-width="2" opacity="0.6"/>
+  <line x1="159" y1="57" x2="173" y2="71" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round"/>
   <ellipse cx="66" cy="124" rx="12.5" ry="8" fill="#e8a900" opacity="0.45"/>
   <ellipse cx="134" cy="124" rx="12.5" ry="8" fill="#e8a900" opacity="0.45"/>
   <ellipse cx="76" cy="98" rx="12" ry="13" fill="#ffffff"/>

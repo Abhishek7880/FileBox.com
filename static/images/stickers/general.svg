@@ -18,10 +18,10 @@
   <rect x="24" y="24" width="152" height="152" rx="44" fill="url(#rim)"/>
   <rect x="24" y="24" width="152" height="152" rx="44" fill="url(#sh)"/>
   <ellipse cx="54" cy="48" rx="12" ry="7" fill="#ffffff" opacity="0.7" transform="rotate(-25 54 48)"/>
-  <rect x="124" y="122" width="19" height="19" rx="5" fill="#ffffff"/>
-  <rect x="149" y="122" width="19" height="19" rx="5" fill="#ffffff" opacity="0.7"/>
-  <rect x="124" y="147" width="19" height="19" rx="5" fill="#ffffff" opacity="0.7"/>
-  <rect x="149" y="147" width="19" height="19" rx="5" fill="#ffffff"/>
+  <rect x="124" y="26" width="19" height="19" rx="5" fill="#ffffff"/>
+  <rect x="149" y="26" width="19" height="19" rx="5" fill="#ffffff" opacity="0.7"/>
+  <rect x="124" y="51" width="19" height="19" rx="5" fill="#ffffff" opacity="0.7"/>
+  <rect x="149" y="51" width="19" height="19" rx="5" fill="#ffffff"/>
   <ellipse cx="66" cy="124" rx="12.5" ry="8" fill="#ff9a86" opacity="0.5"/>
   <ellipse cx="134" cy="124" rx="12.5" ry="8" fill="#ff9a86" opacity="0.5"/>
   <ellipse cx="76" cy="98" rx="12" ry="13" fill="#ffffff"/>
