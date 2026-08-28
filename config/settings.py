@@ -153,5 +153,17 @@ TESSERACT_CMD = env("TESSERACT_CMD", default=r"C:\Program Files\Tesseract-OCR\te
 # --- Job retention / privacy ---
 JOB_RETENTION_HOURS = env.int("JOB_RETENTION_HOURS", default=24)
 
+# --- Production security (only applies when DEBUG=False, i.e. behind Nginx+HTTPS in prod) ---
+CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[])
+
+if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SECURE_SSL_REDIRECT = env.bool("SECURE_SSL_REDIRECT", default=True)
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = env.int("SECURE_HSTS_SECONDS", default=31536000)
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = True
+
 # --- Uploaded file handling ---
 FILE_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024  # stream anything larger than 10MB to disk
