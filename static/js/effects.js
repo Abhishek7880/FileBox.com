@@ -1,3 +1,14 @@
+/* Tool card icon: try the real PNG sticker, then the drawn SVG, then the category SVG. */
+window.handleStickerFallback = function (img) {
+    if (img.dataset.fallbackSvg) {
+        img.src = img.dataset.fallbackSvg;
+        delete img.dataset.fallbackSvg;
+    } else if (img.dataset.fallbackCategory) {
+        img.src = img.dataset.fallbackCategory;
+        delete img.dataset.fallbackCategory;
+    }
+};
+
 document.addEventListener("DOMContentLoaded", () => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
