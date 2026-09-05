@@ -3,21 +3,46 @@
 
 {% block content %}
 <section class="hero">
-    <div class="hero-inner">
-        <h1><span class="reveal-text">What do you want to do?</span></h1>
-        <p>Pick a tool below to get started. Files are uploaded, processed, and available to download — then cleaned up automatically.</p>
-        <div class="search-bar">
-            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 105.03 11.87l4.55 4.55a1 1 0 001.42-1.42l-4.55-4.55A7 7 0 0010 3zm-5 7a5 5 0 1110 0 5 5 0 01-10 0z"/></svg>
-            <input type="search" id="tool-search" placeholder="Search tools… e.g. merge, compress, OCR" autocomplete="off">
+    <div class="hero-inner hero-inner--split">
+        <div class="hero-copy">
+            <h1><span class="reveal-text">Everything you need to work with files.</span></h1>
+            <p>Edit, convert, compress and transform your documents in seconds — uploaded, processed, and cleaned up automatically.</p>
+            <div class="search-bar">
+                <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 105.03 11.87l4.55 4.55a1 1 0 001.42-1.42l-4.55-4.55A7 7 0 0010 3zm-5 7a5 5 0 1110 0 5 5 0 01-10 0z"/></svg>
+                <input type="search" id="tool-search" placeholder="Search tools… e.g. merge, compress, OCR" autocomplete="off">
+            </div>
         </div>
+        <!-- Purely a visual/navigational centerpiece -- clicking or dropping a
+             file here just scrolls to the tool grid below (see effects.js
+             initHeroDropzone); it does not upload or process anything itself,
+             since there's no generic "auto-detect the right tool" backend. -->
+        <a href="#tool-sections" id="hero-dropzone" class="hero-dropzone" aria-label="Browse all tools">
+            <span class="hero-dropzone-doc hero-dropzone-doc--1" aria-hidden="true"></span>
+            <span class="hero-dropzone-doc hero-dropzone-doc--2" aria-hidden="true"></span>
+            <span class="hero-dropzone-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 9l5-5 5 5"/><path d="M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
+            </span>
+            <strong>Drop a file, or browse tools</strong>
+            <span class="hero-dropzone-hint">Every tool below handles its own upload</span>
+        </a>
     </div>
 </section>
 
 <p id="no-results" class="no-results" hidden>No tools match “<span id="no-results-query"></span>”.</p>
 
+<div id="tool-sections">
 {% for category, tools in categories.items %}
 <section class="tool-category reveal" data-category="{{ category }}" style="--i: {{ forloop.counter0 }}">
-    <h2>{{ category|title }}</h2>
+    <div class="tool-category-head">
+        <h2>{{ category|title }} <span class="tool-category-count">{{ tools|length }} tool{{ tools|length|pluralize }}</span></h2>
+        <p class="tool-category-subtitle">
+            {% if category == "pdf" %}Documents &amp; PDF tools
+            {% elif category == "image" %}Image editing &amp; conversion
+            {% elif category == "ocr" %}Extract text from images
+            {% elif category == "office" %}Office document utilities
+            {% else %}General file utilities{% endif %}
+        </p>
+    </div>
     <div class="tool-grid">
         {% for tool in tools %}
         <a class="tool-card" href="{% url 'tool-page' tool.slug %}" data-tool="{{ tool.slug }}" data-search="{{ tool.name|lower }} {{ tool.description|lower }}" style="--i: {{ forloop.counter0 }}">
@@ -35,6 +60,7 @@
 {% empty %}
 <p>No tools are available yet. Run <code>manage.py seed_tools</code>.</p>
 {% endfor %}
+</div>
 {% endblock %}
 
 {% block scripts %}

@@ -108,6 +108,12 @@
 
 * { box-sizing: border-box; }
 
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
+
 /* The [hidden] attribute must always win, even over classes that set their own
    display (e.g. .modal, .editor-workspace use display:flex) -- otherwise an
    author-stylesheet display rule silently overrides the browser's built-in
@@ -458,10 +464,105 @@ a { color: var(--color-link); }
     line-height: 1.6;
 }
 
+.hero-inner--split {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 2.5rem;
+    align-items: center;
+}
+
 .search-bar {
     position: relative;
     max-width: 480px;
     margin-top: 2rem;
+}
+
+/* ---- Hero drop-zone showcase panel ---- */
+
+.hero-dropzone {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    text-align: center;
+    min-height: 220px;
+    padding: 2rem 1.5rem;
+    border-radius: 22px;
+    text-decoration: none;
+    color: var(--color-text);
+    background:
+        linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+        conic-gradient(from var(--dropzone-angle, 0deg), var(--color-accent), var(--color-accent-2), color-mix(in srgb, var(--color-accent) 30%, transparent), var(--color-accent)) border-box;
+    border: 2px dashed transparent;
+    overflow: hidden;
+    transition: transform var(--transition-smooth), box-shadow 0.35s ease;
+    animation: dropzone-spin 7s linear infinite;
+    box-shadow: var(--shadow-sm);
+}
+
+@keyframes dropzone-spin {
+    to { --dropzone-angle: 360deg; }
+}
+
+@property --dropzone-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.hero-dropzone:hover, .hero-dropzone.is-dragover {
+    transform: scale(1.015);
+    box-shadow: var(--shadow-lg), 0 0 40px -12px color-mix(in srgb, var(--color-accent) 55%, transparent);
+    animation-duration: 2.5s;
+}
+
+.hero-dropzone.is-dragover {
+    animation-duration: 1s;
+    transform: scale(1.03);
+}
+
+.hero-dropzone-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    margin-bottom: 0.3rem;
+    transition: transform 0.35s cubic-bezier(.2,.8,.2,1);
+}
+
+.hero-dropzone-icon svg { width: 22px; height: 22px; }
+
+.hero-dropzone:hover .hero-dropzone-icon { transform: translateY(-4px); }
+
+.hero-dropzone strong { font-size: 1rem; }
+.hero-dropzone-hint { font-size: 0.82rem; color: var(--color-muted); }
+
+/* Two faint floating document outlines drifting behind the panel text. */
+.hero-dropzone-doc {
+    position: absolute;
+    width: 40px;
+    height: 52px;
+    border: 1.5px solid var(--color-border);
+    border-radius: 6px;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.hero-dropzone-doc--1 { top: 14px; left: 18px; transform: rotate(-10deg); animation: deco-float 8s ease-in-out infinite; }
+.hero-dropzone-doc--2 { bottom: 16px; right: 20px; transform: rotate(8deg); animation: deco-float 8s ease-in-out infinite 2s; }
+
+@media (max-width: 900px) {
+    .hero-inner--split { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-dropzone { animation: none; }
 }
 
 .search-icon {
@@ -556,10 +657,98 @@ a { color: var(--color-link); }
 .tool-category[data-category="general"] h2::before { background: var(--cat-general); color: var(--cat-general); }
 .tool-category[data-category="general"] h2::after { background: linear-gradient(90deg, var(--cat-general), transparent); }
 
+.tool-category-head { margin-bottom: 1.5rem; }
+.tool-category-head h2 { margin-bottom: 0.4rem; }
+
+.tool-category-count {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.7rem;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: var(--color-muted);
+    background: var(--color-primary-soft);
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+}
+
+.tool-category-subtitle {
+    margin: 0;
+    padding-left: 1.4rem;
+    color: var(--color-muted);
+    font-size: 0.92rem;
+}
+
+/* ---- Bento grid ----
+   Base: a uniform auto-fit grid (used as-is on mobile, and as the fallback
+   for any category whose card count doesn't match one of the two explicit
+   layouts below -- e.g. the single-tool OCR category, which just gets one
+   full-width featured card from this rule alone).
+   Position-based (:nth-child), not per-tool, so it holds regardless of
+   which tools end up in a category -- only the *count* matters. Each
+   named layout is exact and gap-free for that specific count (verified by
+   hand: every cell in the template-area grid is covered by exactly one
+   card), gated by :has() so it only ever applies to a category with
+   exactly that many cards. */
 .tool-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-auto-rows: minmax(180px, auto);
     gap: 1.1rem;
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+    .tool-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 900px) {
+    /* Exactly 4 cards: one large feature (2x2) + one medium (2x1) + two
+       small -- fills a 2-row, 4-column block with nothing left over. */
+    .tool-grid:has(> .tool-card:nth-child(4)):not(:has(> .tool-card:nth-child(5))) {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-areas: "a a b b" "a a c d";
+    }
+    .tool-grid:has(> .tool-card:nth-child(4)):not(:has(> .tool-card:nth-child(5))) > .tool-card:nth-child(1) { grid-area: a; }
+    .tool-grid:has(> .tool-card:nth-child(4)):not(:has(> .tool-card:nth-child(5))) > .tool-card:nth-child(2) { grid-area: b; }
+    .tool-grid:has(> .tool-card:nth-child(4)):not(:has(> .tool-card:nth-child(5))) > .tool-card:nth-child(3) { grid-area: c; }
+    .tool-grid:has(> .tool-card:nth-child(4)):not(:has(> .tool-card:nth-child(5))) > .tool-card:nth-child(4) { grid-area: d; }
+
+    /* Exactly 6 cards: the same large+medium+two-small block, followed by
+       a closing row of two medium-wide cards -- again, zero leftover cells. */
+    .tool-grid:has(> .tool-card:nth-child(6)):not(:has(> .tool-card:nth-child(7))) {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-areas: "a a b b" "a a c d" "e e f f";
+    }
+    .tool-grid:has(> .tool-card:nth-child(6)):not(:has(> .tool-card:nth-child(7))) > .tool-card:nth-child(1) { grid-area: a; }
+    .tool-grid:has(> .tool-card:nth-child(6)):not(:has(> .tool-card:nth-child(7))) > .tool-card:nth-child(2) { grid-area: b; }
+    .tool-grid:has(> .tool-card:nth-child(6)):not(:has(> .tool-card:nth-child(7))) > .tool-card:nth-child(3) { grid-area: c; }
+    .tool-grid:has(> .tool-card:nth-child(6)):not(:has(> .tool-card:nth-child(7))) > .tool-card:nth-child(4) { grid-area: d; }
+    .tool-grid:has(> .tool-card:nth-child(6)):not(:has(> .tool-card:nth-child(7))) > .tool-card:nth-child(5) { grid-area: e; }
+    .tool-grid:has(> .tool-card:nth-child(6)):not(:has(> .tool-card:nth-child(7))) > .tool-card:nth-child(6) { grid-area: f; }
+
+    /* The "a" (large) card in either layout also reads as featured, not
+       just physically bigger -- bigger icon/heading, description gets more
+       room to breathe, but content still flows top-down like every other
+       card (no vertical centering, which just left a dead gap up top). */
+    .tool-grid:has(> .tool-card:nth-child(4)):not(:has(> .tool-card:nth-child(5))) > .tool-card:first-child .tool-icon-badge,
+    .tool-grid:has(> .tool-card:nth-child(6)):not(:has(> .tool-card:nth-child(7))) > .tool-card:first-child .tool-icon-badge {
+        width: 60px;
+        height: 60px;
+    }
+    .tool-grid:has(> .tool-card:nth-child(4)):not(:has(> .tool-card:nth-child(5))) > .tool-card:first-child .tool-icon-glyph,
+    .tool-grid:has(> .tool-card:nth-child(6)):not(:has(> .tool-card:nth-child(7))) > .tool-card:first-child .tool-icon-glyph {
+        width: 28px;
+        height: 28px;
+    }
+    .tool-grid:has(> .tool-card:nth-child(4)):not(:has(> .tool-card:nth-child(5))) > .tool-card:first-child h3,
+    .tool-grid:has(> .tool-card:nth-child(6)):not(:has(> .tool-card:nth-child(7))) > .tool-card:first-child h3 {
+        font-size: 1.3rem;
+    }
+    .tool-grid:has(> .tool-card:nth-child(4)):not(:has(> .tool-card:nth-child(5))) > .tool-card:first-child p,
+    .tool-grid:has(> .tool-card:nth-child(6)):not(:has(> .tool-card:nth-child(7))) > .tool-card:first-child p {
+        font-size: 0.96rem;
+        max-width: 34ch;
+    }
 }
 
 /* Category accent, set on the ancestor section so it inherits into every
@@ -736,18 +925,14 @@ a { color: var(--color-link); }
     transform: translateY(-2px) scale(1.08);
 }
 
-/* Document tools: a quick "page lift and settle" flip. */
-.tool-card[data-tool="pdf-editor"]:hover .tool-icon-badge,
-.tool-card[data-tool="pdf-merge"]:hover .tool-icon-badge,
-.tool-card[data-tool="pdf-split"]:hover .tool-icon-badge,
-.tool-card[data-tool="pdf-to-image"]:hover .tool-icon-badge,
-.tool-card[data-tool="image-to-pdf"]:hover .tool-icon-badge {
+/* PDF Editor: a quick "page lift and settle" flip. */
+.tool-card[data-tool="pdf-editor"]:hover .tool-icon-badge {
     animation: icon-paper-flip 0.8s ease-in-out 1;
 }
 
-/* Rotate/convert tools: a genuine continuous spin while hovered. */
-.tool-card[data-tool="pdf-rotate"]:hover .tool-icon-badge,
-.tool-card[data-tool="image-convert"]:hover .tool-icon-badge {
+/* Rotate: the icon itself genuinely spins while hovered -- the one tool
+   where rotating the whole glyph IS the literal action. */
+.tool-card[data-tool="pdf-rotate"]:hover .tool-icon-badge {
     animation: icon-spin-loop 1.1s linear infinite;
 }
 
@@ -755,11 +940,6 @@ a { color: var(--color-link); }
 .tool-card[data-tool="pdf-compress"]:hover .tool-icon-badge,
 .tool-card[data-tool="image-compress"]:hover .tool-icon-badge {
     animation: icon-squeeze 0.85s ease-in-out infinite;
-}
-
-/* Resize: a stretch/shrink pulse in opposite axes. */
-.tool-card[data-tool="image-resize"]:hover .tool-icon-badge {
-    animation: icon-stretch 0.9s ease-in-out infinite;
 }
 
 @keyframes icon-paper-flip {
@@ -779,9 +959,144 @@ a { color: var(--color-link); }
     50% { transform: translateY(-2px) scale(1.08) scaleY(0.8); }
 }
 
-@keyframes icon-stretch {
-    0%, 100% { transform: translateY(-2px) scale(1.08) scaleX(1) scaleY(1); }
-    50% { transform: translateY(-2px) scale(1.08) scaleX(1.14) scaleY(0.9); }
+/* Merge: two bars slide in from opposite edges and meet in the middle. */
+.tool-card[data-tool="pdf-merge"] .tool-icon-badge { position: relative; overflow: hidden; }
+.tool-card[data-tool="pdf-merge"] .tool-icon-badge::before,
+.tool-card[data-tool="pdf-merge"] .tool-icon-badge::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--card-accent, var(--cat-pdf));
+    opacity: 0;
+    transition: transform 0.5s cubic-bezier(.2,.8,.2,1), opacity 0.4s ease;
+}
+.tool-card[data-tool="pdf-merge"] .tool-icon-badge::before { left: 5px; transform: translateX(-10px); }
+.tool-card[data-tool="pdf-merge"] .tool-icon-badge::after { right: 5px; transform: translateX(10px); }
+.tool-card[data-tool="pdf-merge"]:hover .tool-icon-badge::before,
+.tool-card[data-tool="pdf-merge"]:hover .tool-icon-badge::after { opacity: 0.65; transform: translateX(0); }
+
+/* Split: the mirror image -- one bar at center separates into two. */
+.tool-card[data-tool="pdf-split"] .tool-icon-badge { position: relative; overflow: hidden; }
+.tool-card[data-tool="pdf-split"] .tool-icon-badge::before,
+.tool-card[data-tool="pdf-split"] .tool-icon-badge::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 50%;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--card-accent, var(--cat-pdf));
+    opacity: 0;
+    transform: translateX(-1.5px);
+    transition: transform 0.5s cubic-bezier(.2,.8,.2,1), opacity 0.4s ease;
+}
+.tool-card[data-tool="pdf-split"]:hover .tool-icon-badge::before { opacity: 0.65; transform: translateX(-11px); }
+.tool-card[data-tool="pdf-split"]:hover .tool-icon-badge::after { opacity: 0.65; transform: translateX(8px); }
+
+/* Resize: corner handles nudge outward, like a resize drag. */
+.tool-card[data-tool="image-resize"] .tool-icon-badge { position: relative; }
+.tool-card[data-tool="image-resize"] .tool-icon-badge::before,
+.tool-card[data-tool="image-resize"] .tool-icon-badge::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(.2,.8,.2,1), opacity 0.3s ease;
+}
+.tool-card[data-tool="image-resize"] .tool-icon-badge::before {
+    top: -2px;
+    left: -2px;
+    border-top: 2px solid var(--card-accent, var(--cat-image));
+    border-left: 2px solid var(--card-accent, var(--cat-image));
+    border-radius: 3px 0 0 0;
+}
+.tool-card[data-tool="image-resize"] .tool-icon-badge::after {
+    bottom: -2px;
+    right: -2px;
+    border-bottom: 2px solid var(--card-accent, var(--cat-image));
+    border-right: 2px solid var(--card-accent, var(--cat-image));
+    border-radius: 0 0 3px 0;
+}
+.tool-card[data-tool="image-resize"]:hover .tool-icon-badge::before { opacity: 0.85; transform: translate(-3px, -3px); }
+.tool-card[data-tool="image-resize"]:hover .tool-icon-badge::after { opacity: 0.85; transform: translate(3px, 3px); }
+
+/* Convert: two small dots orbit the icon in opposite directions --
+   distinct from Rotate's whole-icon spin. */
+.tool-card[data-tool="image-convert"] .tool-icon-badge { position: relative; }
+.tool-card[data-tool="image-convert"] .tool-icon-badge::before,
+.tool-card[data-tool="image-convert"] .tool-icon-badge::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    margin: -2.5px;
+    border-radius: 50%;
+    background: var(--card-accent, var(--cat-image));
+    opacity: 0;
+}
+.tool-card[data-tool="image-convert"]:hover .tool-icon-badge::before {
+    opacity: 0.85;
+    animation: icon-orbit 1.3s linear infinite;
+}
+.tool-card[data-tool="image-convert"]:hover .tool-icon-badge::after {
+    opacity: 0.85;
+    animation: icon-orbit 1.3s linear infinite reverse;
+}
+@keyframes icon-orbit {
+    from { transform: rotate(0deg) translateX(25px); }
+    to { transform: rotate(360deg) translateX(25px); }
+}
+
+/* PDF<->Image: the glyph itself cross-fades into the other icon on hover --
+   a literal "document becomes an image" / "image becomes a document" morph. */
+.tool-card[data-tool="pdf-to-image"] .tool-icon-badge,
+.tool-card[data-tool="image-to-pdf"] .tool-icon-badge { position: relative; }
+
+.tool-card[data-tool="pdf-to-image"] .tool-icon-glyph,
+.tool-card[data-tool="image-to-pdf"] .tool-icon-glyph {
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.tool-card[data-tool="pdf-to-image"] .tool-icon-badge::before,
+.tool-card[data-tool="image-to-pdf"] .tool-icon-badge::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 22px;
+    height: 22px;
+    background-color: var(--card-accent, var(--color-text));
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.7);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.tool-card[data-tool="pdf-to-image"] .tool-icon-badge::before { -webkit-mask-image: var(--icon-image); mask-image: var(--icon-image); }
+.tool-card[data-tool="image-to-pdf"] .tool-icon-badge::before { -webkit-mask-image: var(--icon-pdf); mask-image: var(--icon-pdf); }
+
+.tool-card[data-tool="pdf-to-image"]:hover .tool-icon-glyph,
+.tool-card[data-tool="image-to-pdf"]:hover .tool-icon-glyph {
+    opacity: 0;
+    transform: scale(0.7);
+}
+
+.tool-card[data-tool="pdf-to-image"]:hover .tool-icon-badge::before,
+.tool-card[data-tool="image-to-pdf"]:hover .tool-icon-badge::before {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
 }
 
 /* OCR badge: an added scanning-line sweep on top of the resting lift+scale. */
