@@ -726,23 +726,65 @@ a { color: var(--color-link); }
         0 0 32px -8px color-mix(in srgb, var(--card-accent, var(--color-accent)) 55%, transparent);
 }
 
-/* Icon container floats and tilts on hover -- direction/intensity varies per
-   tool via --icon-tilt/--icon-scale-x/--icon-scale-y, set below per slug. */
+/* Icon container comes alive on hover -- every tool gets a real looping
+   animation matched to what it actually does, not just a static end-pose.
+   Each keyframe bakes in the resting lift+scale (translateY(-2px) scale
+   (1.08)) so it doesn't fight the base rule below for the `transform`
+   property; tools not covered by a specific keyframe still get that
+   resting lift+scale from the base rule alone. */
 .tool-card:hover .tool-icon-badge {
-    transform: translateY(-2px) scale(1.08) rotate(var(--icon-tilt, 0deg)) scaleX(var(--icon-scale-x, 1)) scaleY(var(--icon-scale-y, 1));
+    transform: translateY(-2px) scale(1.08);
 }
 
-.tool-card[data-tool="pdf-editor"], .tool-card[data-tool="pdf-merge"],
-.tool-card[data-tool="pdf-split"], .tool-card[data-tool="pdf-to-image"],
-.tool-card[data-tool="image-to-pdf"] { --icon-tilt: -8deg; }
+/* Document tools: a quick "page lift and settle" flip. */
+.tool-card[data-tool="pdf-editor"]:hover .tool-icon-badge,
+.tool-card[data-tool="pdf-merge"]:hover .tool-icon-badge,
+.tool-card[data-tool="pdf-split"]:hover .tool-icon-badge,
+.tool-card[data-tool="pdf-to-image"]:hover .tool-icon-badge,
+.tool-card[data-tool="image-to-pdf"]:hover .tool-icon-badge {
+    animation: icon-paper-flip 0.8s ease-in-out 1;
+}
 
-.tool-card[data-tool="pdf-rotate"], .tool-card[data-tool="image-convert"] { --icon-tilt: 22deg; }
+/* Rotate/convert tools: a genuine continuous spin while hovered. */
+.tool-card[data-tool="pdf-rotate"]:hover .tool-icon-badge,
+.tool-card[data-tool="image-convert"]:hover .tool-icon-badge {
+    animation: icon-spin-loop 1.1s linear infinite;
+}
 
-.tool-card[data-tool="image-resize"] { --icon-scale-x: 1.14; --icon-scale-y: 0.92; }
+/* Compress tools: a rhythmic squeeze, like a file being pressed down. */
+.tool-card[data-tool="pdf-compress"]:hover .tool-icon-badge,
+.tool-card[data-tool="image-compress"]:hover .tool-icon-badge {
+    animation: icon-squeeze 0.85s ease-in-out infinite;
+}
 
-.tool-card[data-tool="pdf-compress"], .tool-card[data-tool="image-compress"] { --icon-scale-y: 0.82; }
+/* Resize: a stretch/shrink pulse in opposite axes. */
+.tool-card[data-tool="image-resize"]:hover .tool-icon-badge {
+    animation: icon-stretch 0.9s ease-in-out infinite;
+}
 
-/* OCR badge gets an added scanning-line sweep instead of just tilt/scale. */
+@keyframes icon-paper-flip {
+    0% { transform: translateY(-2px) scale(1.08) rotate(0deg); }
+    35% { transform: translateY(-2px) scale(1.08) rotate(-9deg); }
+    65% { transform: translateY(-2px) scale(1.08) rotate(3deg); }
+    100% { transform: translateY(-2px) scale(1.08) rotate(0deg); }
+}
+
+@keyframes icon-spin-loop {
+    from { transform: translateY(-2px) scale(1.08) rotate(0deg); }
+    to { transform: translateY(-2px) scale(1.08) rotate(360deg); }
+}
+
+@keyframes icon-squeeze {
+    0%, 100% { transform: translateY(-2px) scale(1.08) scaleY(1); }
+    50% { transform: translateY(-2px) scale(1.08) scaleY(0.8); }
+}
+
+@keyframes icon-stretch {
+    0%, 100% { transform: translateY(-2px) scale(1.08) scaleX(1) scaleY(1); }
+    50% { transform: translateY(-2px) scale(1.08) scaleX(1.14) scaleY(0.9); }
+}
+
+/* OCR badge: an added scanning-line sweep on top of the resting lift+scale. */
 .tool-card[data-tool="ocr-image-to-text"] .tool-icon-badge { position: relative; overflow: hidden; }
 .tool-card[data-tool="ocr-image-to-text"] .tool-icon-badge::before {
     content: "";
