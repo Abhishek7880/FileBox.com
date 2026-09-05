@@ -8,7 +8,7 @@ def home(request):
     categories = {}
     for tool in tools:
         categories.setdefault(tool.category, []).append(tool)
-    return render(request, "home.html", {"categories": categories})
+    return render(request, "home.html", {"categories": categories, "tool_count": len(tools)})
 
 
 def tool_page(request, slug):
