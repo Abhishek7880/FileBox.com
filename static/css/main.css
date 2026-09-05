@@ -77,6 +77,22 @@
     --icon-image-resize: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpath d='M21 15l-5-5L5 21'/%3E%3Ccircle cx='18' cy='18' r='4.3'/%3E%3Cpath d='M16.3 19.7l3 -3'/%3E%3Cpath d='M16.3 17v2.7h2.7'/%3E%3C/svg%3E");
     --icon-image-convert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpath d='M21 15l-5-5L5 21'/%3E%3Ccircle cx='18' cy='18' r='4.3'/%3E%3Cpath d='M15.8 16.8h3.6M17.6 15.4l1.8 1.4 -1.8 1.4'/%3E%3Cpath d='M20.2 19.2h-3.6M18.4 20.6l-1.8 -1.4 1.8 -1.4'/%3E%3C/svg%3E");
     --icon-ocr-image-to-text: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpath d='M21 15l-5-5L5 21'/%3E%3Ccircle cx='17.3' cy='17.3' r='2.1'/%3E%3Cpath d='M18.8 18.8l1.8 1.8'/%3E%3C/svg%3E");
+
+    /* ---- Spec-named aliases -- same tokens above, exposed under the names a
+       design brief for this project asked for, so either naming works. ---- */
+    --bg: var(--color-bg);
+    --surface: var(--color-surface);
+    --surface-hover: var(--color-primary-soft);
+    --text-primary: var(--color-text);
+    --text-secondary: var(--color-muted);
+    --border: var(--color-border);
+    --pdf-accent: var(--cat-pdf);
+    --image-accent: var(--cat-image);
+    --ocr-accent: var(--cat-ocr);
+    --radius-lg: var(--radius);
+    --shadow-card: var(--shadow-sm);
+    --shadow-hover: var(--shadow-lg);
+    --transition-smooth: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -119,7 +135,9 @@ body {
     z-index: -1;
     overflow: hidden;
     pointer-events: none;
-    background: var(--color-bg);
+    background:
+        radial-gradient(circle at 1px 1px, rgba(20, 22, 31, 0.05) 1px, transparent 0) 0 0/28px 28px,
+        var(--color-bg);
 }
 
 .bg-fx__layer {
@@ -203,6 +221,93 @@ body {
     .bg-fx__shape { animation: none; }
 }
 
+/* DIY workspace decoration -- tiny paper/document motifs that only ever live
+   in the empty margins outside the 1080px content column, so they can never
+   overlap or interfere with anything clickable. Hidden below that width,
+   where there is no real margin left to decorate. */
+.deco {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.deco-doc {
+    width: 54px;
+    height: 70px;
+    border: 1.5px solid rgba(20, 22, 31, 0.14);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.4);
+    animation: deco-float 9s ease-in-out infinite;
+}
+
+/* Folded corner, like a page with its top-right corner turned down. */
+.deco-doc::after {
+    content: "";
+    position: absolute;
+    top: -1.5px;
+    right: -1.5px;
+    width: 16px;
+    height: 16px;
+    background: var(--color-bg);
+    border-left: 1.5px solid rgba(20, 22, 31, 0.14);
+    border-bottom: 1.5px solid rgba(20, 22, 31, 0.14);
+    border-radius: 0 6px 0 8px;
+}
+
+.deco-doc--1 { top: 14vh; left: 3vw; transform: rotate(-8deg); animation-delay: 0s; }
+.deco-doc--2 { bottom: 12vh; right: 4vw; transform: rotate(6deg); animation-delay: 3s; }
+
+.deco-clip {
+    width: 22px;
+    height: 40px;
+    top: 46vh;
+    right: 3vw;
+    transform: rotate(-10deg);
+    animation: deco-float 8s ease-in-out infinite 1.5s;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 40' fill='none' stroke='rgba(20,22,31,0.18)' stroke-width='2.2'%3E%3Cpath d='M8 6v22a4 4 0 008 0V10a2.3 2.3 0 00-4.6 0v16a0.7 0.7 0 001.4 0V12'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.deco-spark {
+    width: 12px;
+    height: 12px;
+    color: var(--color-accent);
+    opacity: 0.35;
+    animation: deco-spark-pulse 5s ease-in-out infinite;
+}
+
+.deco-spark::before, .deco-spark::after {
+    content: "";
+    position: absolute;
+    background: currentColor;
+    border-radius: 1px;
+}
+
+.deco-spark::before { top: 50%; left: 0; right: 0; height: 2px; transform: translateY(-50%); }
+.deco-spark::after { left: 50%; top: 0; bottom: 0; width: 2px; transform: translateX(-50%); }
+
+.deco-spark--1 { top: 24vh; right: 7vw; animation-delay: 0.5s; }
+.deco-spark--2 { bottom: 28vh; left: 5vw; animation-delay: 2.2s; }
+
+@keyframes deco-float {
+    0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+    50% { transform: translateY(-14px) rotate(var(--r, 0deg)); }
+}
+
+@keyframes deco-spark-pulse {
+    0%, 100% { opacity: 0.2; transform: scale(0.9) rotate(0deg); }
+    50% { opacity: 0.55; transform: scale(1.15) rotate(20deg); }
+}
+
+@media (max-width: 1300px) {
+    .deco { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .deco-doc, .deco-clip, .deco-spark { animation: none; }
+}
+
 h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.015em; }
 
 a { color: var(--color-link); }
@@ -221,7 +326,16 @@ a { color: var(--color-link); }
     backdrop-filter: blur(14px) saturate(1.4);
     -webkit-backdrop-filter: blur(14px) saturate(1.4);
     border-bottom: 1px solid var(--color-border);
+    box-shadow: none;
     flex-wrap: wrap;
+    transition: box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+/* Set by effects.js once the page scrolls past a small threshold. */
+.site-header.is-scrolled {
+    box-shadow: 0 8px 24px rgba(20, 22, 31, 0.08);
+    backdrop-filter: blur(20px) saturate(1.5);
+    -webkit-backdrop-filter: blur(20px) saturate(1.5);
 }
 
 .brand {
@@ -394,13 +508,16 @@ a { color: var(--color-link); }
 }
 
 .tool-category h2 {
+    position: relative;
     text-transform: capitalize;
-    margin: 0 0 1rem;
+    margin: 0 0 1.5rem;
+    padding-bottom: 0.65rem;
     font-size: 1.2rem;
     display: flex;
     align-items: center;
     gap: 0.6rem;
     color: var(--color-text);
+    width: fit-content;
 }
 
 .tool-category h2::before {
@@ -409,35 +526,104 @@ a { color: var(--color-link); }
     height: 8px;
     border-radius: 50%;
     background: var(--color-primary);
+    box-shadow: 0 0 0 4px var(--color-primary-soft), 0 0 10px currentColor;
 }
 
-.tool-category[data-category="pdf"] h2::before { background: var(--cat-pdf); }
-.tool-category[data-category="image"] h2::before { background: var(--cat-image); }
-.tool-category[data-category="ocr"] h2::before { background: var(--cat-ocr); }
-.tool-category[data-category="office"] h2::before { background: var(--cat-office); }
-.tool-category[data-category="general"] h2::before { background: var(--cat-general); }
+/* A gradient underline, collapsed to nothing until the section scrolls into
+   view (.reveal + .is-visible, set by effects.js), then a wider one on hover. */
+.tool-category h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 0;
+    background: linear-gradient(90deg, var(--color-primary), transparent);
+    transition: width 0.9s cubic-bezier(.2,.8,.2,1);
+}
+
+.tool-category.is-visible h2::after { width: 110px; }
+.tool-category h2:hover::after { width: 170px; }
+
+.tool-category[data-category="pdf"] h2::before { background: var(--cat-pdf); color: var(--cat-pdf); }
+.tool-category[data-category="pdf"] h2::after { background: linear-gradient(90deg, var(--cat-pdf), transparent); }
+.tool-category[data-category="image"] h2::before { background: var(--cat-image); color: var(--cat-image); }
+.tool-category[data-category="image"] h2::after { background: linear-gradient(90deg, var(--cat-image), transparent); }
+.tool-category[data-category="ocr"] h2::before { background: var(--cat-ocr); color: var(--cat-ocr); }
+.tool-category[data-category="ocr"] h2::after { background: linear-gradient(90deg, var(--cat-ocr), transparent); }
+.tool-category[data-category="office"] h2::before { background: var(--cat-office); color: var(--cat-office); }
+.tool-category[data-category="office"] h2::after { background: linear-gradient(90deg, var(--cat-office), transparent); }
+.tool-category[data-category="general"] h2::before { background: var(--cat-general); color: var(--cat-general); }
+.tool-category[data-category="general"] h2::after { background: linear-gradient(90deg, var(--cat-general), transparent); }
 
 .tool-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 1.1rem;
 }
+
+/* Category accent, set on the ancestor section so it inherits into every
+   card and badge below it -- used for the card's gradient border, the
+   hover glow, and the per-tool icon-animation variables. */
+.tool-category[data-category="pdf"] { --card-accent: var(--cat-pdf); }
+.tool-category[data-category="image"] { --card-accent: var(--cat-image); }
+.tool-category[data-category="ocr"] { --card-accent: var(--cat-ocr); }
+.tool-category[data-category="office"] { --card-accent: var(--cat-office); }
+.tool-category[data-category="general"] { --card-accent: var(--cat-general); }
 
 .tool-card {
     position: relative;
     display: block;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
+    /* Subtle gradient border: a solid-color fill clipped to the padding box,
+       layered under a category-tinted gradient clipped to the border box --
+       reads as a soft two-tone border rather than a flat single color. */
+    background:
+        linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+        linear-gradient(135deg, color-mix(in srgb, var(--card-accent, var(--color-border)) 30%, var(--color-border)), var(--color-border)) border-box;
+    border: 1px solid transparent;
     border-radius: var(--radius);
     padding: 1.5rem 1.5rem 1.25rem;
     text-decoration: none;
     color: inherit;
     box-shadow: var(--shadow-sm);
-    transition: transform 0.25s cubic-bezier(.2,.8,.2,1), box-shadow 0.25s ease, border-color 0.25s ease;
+    transition: transform var(--transition-smooth), box-shadow 0.35s ease;
     overflow: hidden;
     animation: fade-up 0.45s ease both;
     animation-delay: calc(var(--i, 0) * 60ms);
 }
+
+/* A single diagonal shine sweep on hover, matching the primary button's --
+   deliberate, one-shot, never a distracting loop. Negative z-index keeps it
+   (and the spotlight below) behind the card's own text/icon content, which
+   is all normal in-flow content and therefore always paints above it. */
+.tool-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.5) 50%, transparent 60%);
+    transform: translateX(-120%);
+    transition: transform 0.7s ease;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.tool-card:hover::before { transform: translateX(120%); }
+
+/* Mouse-position spotlight (see effects.js initCardSpotlight) -- a soft glow
+   in the card's own category color, following the cursor. Invisible until
+   JS sets --spot-x/--spot-y and toggles this on via :hover/:focus-within. */
+.tool-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(220px circle at var(--spot-x, 50%) var(--spot-y, 0%), color-mix(in srgb, var(--card-accent, var(--color-accent)) 16%, transparent), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.tool-card:hover::after { opacity: 1; }
 
 .tool-card-corner {
     position: absolute;
@@ -451,7 +637,7 @@ a { color: var(--color-link); }
     justify-content: center;
     background: var(--color-primary-soft);
     color: var(--color-muted);
-    transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.35s cubic-bezier(.2,.8,.2,1);
     z-index: 2;
 }
 
@@ -460,7 +646,7 @@ a { color: var(--color-link); }
 .tool-card:hover .tool-card-corner {
     background: var(--color-primary);
     color: var(--color-on-primary);
-    transform: translateX(2px);
+    transform: translateX(3px) rotate(45deg);
 }
 
 .tool-card-eyebrow {
@@ -533,12 +719,52 @@ a { color: var(--color-link); }
 .tool-card[data-tool="ocr-image-to-text"] .tool-icon-glyph { -webkit-mask-image: var(--icon-ocr-image-to-text); mask-image: var(--icon-ocr-image-to-text); }
 
 .tool-card:hover, .tool-card:focus-visible {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-lg), 0 0 0 1px rgba(85, 70, 255, 0.12), 0 0 32px -10px rgba(85, 70, 255, 0.4);
-    border-color: #d7dae8;
+    transform: translateY(-10px) scale(1.015);
+    box-shadow:
+        var(--shadow-lg),
+        0 0 0 1px color-mix(in srgb, var(--card-accent, var(--color-accent)) 35%, transparent),
+        0 0 32px -8px color-mix(in srgb, var(--card-accent, var(--color-accent)) 55%, transparent);
 }
 
-.tool-card:hover .tool-icon-badge { transform: scale(1.06); }
+/* Icon container floats and tilts on hover -- direction/intensity varies per
+   tool via --icon-tilt/--icon-scale-x/--icon-scale-y, set below per slug. */
+.tool-card:hover .tool-icon-badge {
+    transform: translateY(-2px) scale(1.08) rotate(var(--icon-tilt, 0deg)) scaleX(var(--icon-scale-x, 1)) scaleY(var(--icon-scale-y, 1));
+}
+
+.tool-card[data-tool="pdf-editor"], .tool-card[data-tool="pdf-merge"],
+.tool-card[data-tool="pdf-split"], .tool-card[data-tool="pdf-to-image"],
+.tool-card[data-tool="image-to-pdf"] { --icon-tilt: -8deg; }
+
+.tool-card[data-tool="pdf-rotate"], .tool-card[data-tool="image-convert"] { --icon-tilt: 22deg; }
+
+.tool-card[data-tool="image-resize"] { --icon-scale-x: 1.14; --icon-scale-y: 0.92; }
+
+.tool-card[data-tool="pdf-compress"], .tool-card[data-tool="image-compress"] { --icon-scale-y: 0.82; }
+
+/* OCR badge gets an added scanning-line sweep instead of just tilt/scale. */
+.tool-card[data-tool="ocr-image-to-text"] .tool-icon-badge { position: relative; overflow: hidden; }
+.tool-card[data-tool="ocr-image-to-text"] .tool-icon-badge::before {
+    content: "";
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    height: 2px;
+    top: 4px;
+    background: var(--cat-ocr);
+    box-shadow: 0 0 6px 1px var(--cat-ocr);
+    opacity: 0;
+}
+
+.tool-card[data-tool="ocr-image-to-text"]:hover .tool-icon-badge::before {
+    opacity: 0.85;
+    animation: icon-scan 1.1s ease-in-out infinite;
+}
+
+@keyframes icon-scan {
+    0%, 100% { top: 4px; }
+    50% { top: calc(100% - 7px); }
+}
 
 .tool-card h3 { margin: 0 0 0.35rem; font-size: 1.08rem; font-weight: 700; }
 .tool-card p { margin: 0; color: var(--color-muted); font-size: 0.9rem; line-height: 1.55; }
@@ -895,6 +1121,7 @@ a { color: var(--color-link); }
 }
 
 .file-picker-btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.file-picker-btn:active { transform: translateY(0) scale(0.96); }
 
 .hint { color: var(--color-muted); font-size: 0.85rem; margin: 0.9rem 0 0; }
 
@@ -1032,7 +1259,7 @@ a { color: var(--color-link); }
 .primary-btn:not(:disabled):hover::after { transform: translateX(120%); }
 
 .primary-btn:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 12px 28px -6px rgba(85, 70, 255, 0.55); }
-.primary-btn:not(:disabled):active { transform: translateY(0); }
+.primary-btn:not(:disabled):active { transform: translateY(0) scale(0.96); }
 
 .primary-btn:disabled {
     background: var(--color-primary-soft);
@@ -1252,10 +1479,11 @@ a { color: var(--color-link); }
     font-weight: 600;
     color: var(--color-text);
     cursor: pointer;
-    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
 
 .tool-btn:hover { border-color: var(--color-primary); color: var(--color-link); }
+.tool-btn:active { transform: scale(0.96); }
 
 .tool-btn.active {
     background: linear-gradient(120deg, var(--color-primary), var(--color-primary-2));

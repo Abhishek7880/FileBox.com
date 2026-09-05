@@ -5,11 +5,36 @@ document.addEventListener("DOMContentLoaded", () => {
     initScrollReveal();
     initTypographyReveal(reducedMotion);
     initBackgroundParallax(reducedMotion);
+    initHeaderScrollShadow();
 
     if (!reducedMotion && finePointer) {
         initMagneticButtons();
+        initCardSpotlight();
     }
 });
+
+/* ---------------- Header shadow on scroll ---------------- */
+
+function initHeaderScrollShadow() {
+    const header = document.querySelector(".site-header");
+    if (!header) return;
+
+    const apply = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+    apply();
+    window.addEventListener("scroll", apply, { passive: true });
+}
+
+/* ---------------- Card cursor-glow spotlight ---------------- */
+
+function initCardSpotlight() {
+    document.querySelectorAll(".tool-card").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty("--spot-x", `${((e.clientX - rect.left) / rect.width) * 100}%`);
+            card.style.setProperty("--spot-y", `${((e.clientY - rect.top) / rect.height) * 100}%`);
+        });
+    });
+}
 
 /* ---------------- Scroll parallax on the background blobs ---------------- */
 
