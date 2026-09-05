@@ -38,7 +38,8 @@
             {% for category, tools in categories.items %}{% for tool in tools %}
             <span class="ticker-item" data-category="{{ category }}">
                 <span class="tool-icon-badge"><span class="tool-icon-glyph"></span></span>
-                {{ tool.name }}
+                <span class="ticker-item-name">{{ tool.name }}</span>
+                <span class="ticker-item-desc">{{ tool.description }}</span>
             </span>
             {% endfor %}{% endfor %}
         </div>
