@@ -62,6 +62,21 @@
     --icon-ocr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 3a7 7 0 105.03 11.87l4.55 4.55a1 1 0 001.42-1.42l-4.55-4.55A7 7 0 0010 3zm-5 7a5 5 0 1110 0 5 5 0 01-10 0z'/%3E%3C/svg%3E");
     --icon-office: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 6a1 1 0 011-1h5l2 2h9a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V6z'/%3E%3C/svg%3E");
     --icon-general: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z'/%3E%3C/svg%3E");
+
+    /* Per-tool icons -- a shared file/image base glyph (Feather-style) plus a
+       small distinguishing action badge, so every tool card reads differently
+       instead of five categories each reusing one flat repeated icon. */
+    --icon-pdf-editor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z'/%3E%3Cpath d='M14 2v6h6'/%3E%3Cpath d='M15.7 20.3l.4-1.8 3.6-3.6a1 1 0 011.4 1.4l-3.6 3.6-1.8.4z'/%3E%3C/svg%3E");
+    --icon-pdf-merge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z'/%3E%3Cpath d='M14 2v6h6'/%3E%3Ccircle cx='18' cy='18' r='4.3'/%3E%3Cpath d='M18 16v4M16 18h4'/%3E%3C/svg%3E");
+    --icon-pdf-split: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z'/%3E%3Cpath d='M14 2v6h6'/%3E%3Ccircle cx='18' cy='18' r='4.3'/%3E%3Cpath d='M18 15.3v5.4'/%3E%3C/svg%3E");
+    --icon-pdf-compress: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z'/%3E%3Cpath d='M14 2v6h6'/%3E%3Ccircle cx='18' cy='18' r='4.3'/%3E%3Cpath d='M16 18h4'/%3E%3C/svg%3E");
+    --icon-pdf-rotate: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z'/%3E%3Cpath d='M14 2v6h6'/%3E%3Ccircle cx='18' cy='18' r='4.3'/%3E%3Cpath d='M19.6 15.9a3 3 0 1 0 0.5 4.6'/%3E%3Cpath d='M19.4 14.9l1 1.3 -1.6 0.2'/%3E%3C/svg%3E");
+    --icon-pdf-to-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z'/%3E%3Cpath d='M14 2v6h6'/%3E%3Ccircle cx='18' cy='18' r='4.3'/%3E%3Cpath d='M16.2 18h3.2M17.7 16.5l1.7 1.5 -1.7 1.5'/%3E%3C/svg%3E");
+    --icon-image-to-pdf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpath d='M21 15l-5-5L5 21'/%3E%3Ccircle cx='18' cy='18' r='4.3'/%3E%3Cpath d='M16.2 18h3.2M17.7 16.5l1.7 1.5 -1.7 1.5'/%3E%3C/svg%3E");
+    --icon-image-compress: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpath d='M21 15l-5-5L5 21'/%3E%3Ccircle cx='18' cy='18' r='4.3'/%3E%3Cpath d='M16 18h4'/%3E%3C/svg%3E");
+    --icon-image-resize: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpath d='M21 15l-5-5L5 21'/%3E%3Ccircle cx='18' cy='18' r='4.3'/%3E%3Cpath d='M16.3 19.7l3 -3'/%3E%3Cpath d='M16.3 17v2.7h2.7'/%3E%3C/svg%3E");
+    --icon-image-convert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpath d='M21 15l-5-5L5 21'/%3E%3Ccircle cx='18' cy='18' r='4.3'/%3E%3Cpath d='M15.8 16.8h3.6M17.6 15.4l1.8 1.4 -1.8 1.4'/%3E%3Cpath d='M20.2 19.2h-3.6M18.4 20.6l-1.8 -1.4 1.8 -1.4'/%3E%3C/svg%3E");
+    --icon-ocr-image-to-text: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpath d='M21 15l-5-5L5 21'/%3E%3Ccircle cx='17.3' cy='17.3' r='2.1'/%3E%3Cpath d='M18.8 18.8l1.8 1.8'/%3E%3C/svg%3E");
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -374,12 +389,17 @@ a { color: var(--color-link); }
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 46px;
-    height: 46px;
+    width: 48px;
+    height: 48px;
     border-radius: var(--radius-sm);
-    background: var(--color-primary-soft);
+    background: linear-gradient(155deg, color-mix(in srgb, var(--badge-tint, var(--color-primary-soft)) 100%, white 25%), var(--badge-tint, var(--color-primary-soft)));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 0 0 1px rgba(20, 22, 31, 0.04), 0 2px 6px rgba(20, 22, 31, 0.06);
     margin-bottom: 1rem;
-    transition: transform 0.25s cubic-bezier(.2,.8,.2,1);
+    transition: transform 0.25s cubic-bezier(.2,.8,.2,1), box-shadow 0.25s ease;
+}
+
+.tool-card:hover .tool-icon-badge {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(20, 22, 31, 0.05), 0 6px 14px rgba(20, 22, 31, 0.1);
 }
 
 .tool-icon-glyph {
@@ -396,16 +416,31 @@ a { color: var(--color-link); }
     mask-position: center;
 }
 
-.tool-category[data-category="pdf"] .tool-icon-badge { background: var(--cat-pdf-soft); }
+.tool-category[data-category="pdf"] .tool-icon-badge { --badge-tint: var(--cat-pdf-soft); }
 .tool-category[data-category="pdf"] .tool-icon-glyph { background-color: var(--cat-pdf); -webkit-mask-image: var(--icon-pdf); mask-image: var(--icon-pdf); }
-.tool-category[data-category="image"] .tool-icon-badge { background: var(--cat-image-soft); }
+.tool-category[data-category="image"] .tool-icon-badge { --badge-tint: var(--cat-image-soft); }
 .tool-category[data-category="image"] .tool-icon-glyph { background-color: var(--cat-image); -webkit-mask-image: var(--icon-image); mask-image: var(--icon-image); }
-.tool-category[data-category="ocr"] .tool-icon-badge { background: var(--cat-ocr-soft); }
+.tool-category[data-category="ocr"] .tool-icon-badge { --badge-tint: var(--cat-ocr-soft); }
 .tool-category[data-category="ocr"] .tool-icon-glyph { background-color: var(--cat-ocr); -webkit-mask-image: var(--icon-ocr); mask-image: var(--icon-ocr); }
-.tool-category[data-category="office"] .tool-icon-badge { background: var(--cat-office-soft); }
+.tool-category[data-category="office"] .tool-icon-badge { --badge-tint: var(--cat-office-soft); }
 .tool-category[data-category="office"] .tool-icon-glyph { background-color: var(--cat-office); -webkit-mask-image: var(--icon-office); mask-image: var(--icon-office); }
-.tool-category[data-category="general"] .tool-icon-badge { background: var(--cat-general-soft); }
+.tool-category[data-category="general"] .tool-icon-badge { --badge-tint: var(--cat-general-soft); }
 .tool-category[data-category="general"] .tool-icon-glyph { background-color: var(--cat-general); -webkit-mask-image: var(--icon-general); mask-image: var(--icon-general); }
+
+/* Per-tool icon shape override -- same specificity family as the category
+   rules above (.tool-card + attribute + descendant class), so source order
+   below decides and each tool gets its own distinct glyph. */
+.tool-card[data-tool="pdf-editor"] .tool-icon-glyph { -webkit-mask-image: var(--icon-pdf-editor); mask-image: var(--icon-pdf-editor); }
+.tool-card[data-tool="pdf-merge"] .tool-icon-glyph { -webkit-mask-image: var(--icon-pdf-merge); mask-image: var(--icon-pdf-merge); }
+.tool-card[data-tool="pdf-split"] .tool-icon-glyph { -webkit-mask-image: var(--icon-pdf-split); mask-image: var(--icon-pdf-split); }
+.tool-card[data-tool="pdf-compress"] .tool-icon-glyph { -webkit-mask-image: var(--icon-pdf-compress); mask-image: var(--icon-pdf-compress); }
+.tool-card[data-tool="pdf-rotate"] .tool-icon-glyph { -webkit-mask-image: var(--icon-pdf-rotate); mask-image: var(--icon-pdf-rotate); }
+.tool-card[data-tool="pdf-to-image"] .tool-icon-glyph { -webkit-mask-image: var(--icon-pdf-to-image); mask-image: var(--icon-pdf-to-image); }
+.tool-card[data-tool="image-to-pdf"] .tool-icon-glyph { -webkit-mask-image: var(--icon-image-to-pdf); mask-image: var(--icon-image-to-pdf); }
+.tool-card[data-tool="image-compress"] .tool-icon-glyph { -webkit-mask-image: var(--icon-image-compress); mask-image: var(--icon-image-compress); }
+.tool-card[data-tool="image-resize"] .tool-icon-glyph { -webkit-mask-image: var(--icon-image-resize); mask-image: var(--icon-image-resize); }
+.tool-card[data-tool="image-convert"] .tool-icon-glyph { -webkit-mask-image: var(--icon-image-convert); mask-image: var(--icon-image-convert); }
+.tool-card[data-tool="ocr-image-to-text"] .tool-icon-glyph { -webkit-mask-image: var(--icon-ocr-image-to-text); mask-image: var(--icon-ocr-image-to-text); }
 
 .tool-card:hover, .tool-card:focus-visible {
     transform: translateY(-4px);
