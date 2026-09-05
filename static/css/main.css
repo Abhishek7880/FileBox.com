@@ -394,8 +394,8 @@ a { color: var(--color-link); }
 
 .hero {
     position: relative;
-    padding: 3.5rem 2.5rem 3rem;
-    margin: 0.5rem 0 3rem;
+    padding: 2.25rem 2.5rem 2rem;
+    margin: 0.5rem 0 2.5rem;
     border-radius: 24px;
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -447,11 +447,11 @@ a { color: var(--color-link); }
 }
 
 .hero h1 {
-    margin: 0 0 0.65rem;
+    margin: 0 0 0.5rem;
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: clamp(2.1rem, 4.2vw, 3rem);
-    line-height: 1.08;
+    font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+    line-height: 1.12;
     letter-spacing: -0.02em;
     text-wrap: balance;
 }
@@ -459,9 +459,9 @@ a { color: var(--color-link); }
 .hero p {
     color: var(--color-muted);
     margin: 0;
-    font-size: 1.1rem;
-    max-width: 46ch;
-    line-height: 1.6;
+    font-size: 1.05rem;
+    max-width: 60ch;
+    line-height: 1.55;
 }
 
 .hero-inner--split {
@@ -479,7 +479,7 @@ a { color: var(--color-link); }
 .search-bar {
     position: relative;
     max-width: 480px;
-    margin-top: 2rem;
+    margin-top: 1.25rem;
 }
 
 .hero-badges {
@@ -487,7 +487,7 @@ a { color: var(--color-link); }
     flex-wrap: wrap;
     gap: 0.6rem;
     list-style: none;
-    margin: 1.25rem 0 0;
+    margin: 0.85rem 0 0;
     padding: 0;
 }
 
@@ -537,8 +537,8 @@ a { color: var(--color-link); }
 .tools-ticker {
     position: relative;
     overflow: hidden;
-    margin: 2.25rem -2.5rem -3rem;
-    padding: 1.5rem 0;
+    margin: 1.25rem -2.5rem -2rem;
+    padding: 1rem 0;
     border-top: 1px solid var(--color-border);
     -webkit-mask-image: linear-gradient(90deg, transparent, black 4%, black 96%, transparent);
     mask-image: linear-gradient(90deg, transparent, black 4%, black 96%, transparent);
