@@ -37,20 +37,23 @@
         </div>
     </div>
 
-    <!-- Purely decorative showcase strip -- every tool here is also reachable
-         (with full keyboard/screen-reader support) in the real grid below, so
-         this uses plain non-interactive spans rather than duplicate links.
-         Lives inside the hero panel itself so it's visible with zero scrolling. -->
-    <div class="tools-ticker" aria-hidden="true">
+    <!-- Sliding showcase strip -- real links to each tool page. Content is
+         duplicated (see the outer "12" loop) so the CSS animation can loop
+         seamlessly. The animation starts at translateX(-50%), which puts
+         the *second* copy on screen initially (the track shifts left by
+         its own half-width, moving the first copy fully out of view) --
+         so the FIRST copy is the one marked aria-hidden/untabbable, not
+         the second, to match what's actually visible at load. -->
+    <div class="tools-ticker">
         <div class="tools-ticker__track">
             {% for _ in "12" %}
-            <div class="tools-ticker__set">
+            <div class="tools-ticker__set"{% if forloop.first %} aria-hidden="true"{% endif %}>
                 {% for category, tools in categories.items %}{% for tool in tools %}
-                <span class="ticker-item" data-category="{{ category }}">
-                    <span class="tool-icon-badge"><span class="tool-icon-glyph"></span></span>
+                <a class="ticker-item" href="{% url 'tool-page' tool.slug %}" data-category="{{ category }}"{% if forloop.parentloop.parentloop.first %} tabindex="-1"{% endif %}>
+                    <span class="tool-icon-badge" aria-hidden="true"><span class="tool-icon-glyph"></span></span>
                     <span class="ticker-item-name">{{ tool.name }}</span>
                     <span class="ticker-item-desc">{{ tool.description }}</span>
-                </span>
+                </a>
                 {% endfor %}{% endfor %}
             </div>
             {% endfor %}

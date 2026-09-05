@@ -572,7 +572,22 @@ a { color: var(--color-link); }
     border: 1px solid var(--color-border);
     box-shadow: var(--shadow-sm);
     white-space: normal;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(.2,.8,.2,1), box-shadow 0.25s ease, border-color 0.25s ease;
 }
+
+.ticker-item:hover, .ticker-item:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md), 0 0 0 1px color-mix(in srgb, var(--cat-pdf) 25%, transparent);
+    border-color: #d7dae8;
+}
+
+.ticker-item[data-category="image"]:hover, .ticker-item[data-category="image"]:focus-visible { box-shadow: var(--shadow-md), 0 0 0 1px color-mix(in srgb, var(--cat-image) 25%, transparent); }
+.ticker-item[data-category="ocr"]:hover, .ticker-item[data-category="ocr"]:focus-visible { box-shadow: var(--shadow-md), 0 0 0 1px color-mix(in srgb, var(--cat-ocr) 25%, transparent); }
+.ticker-item[data-category="office"]:hover, .ticker-item[data-category="office"]:focus-visible { box-shadow: var(--shadow-md), 0 0 0 1px color-mix(in srgb, var(--cat-office) 25%, transparent); }
+.ticker-item[data-category="general"]:hover, .ticker-item[data-category="general"]:focus-visible { box-shadow: var(--shadow-md), 0 0 0 1px color-mix(in srgb, var(--cat-general) 25%, transparent); }
 
 .ticker-item .tool-icon-badge {
     width: 52px;
