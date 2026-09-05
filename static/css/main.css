@@ -128,11 +128,79 @@ body {
     will-change: transform;
 }
 
-/* The decorative shape collage is retired in favor of a plain, calm page
-   background -- .bg-fx / .bg-fx__layer stay in the DOM (effects.js still
-   references them) but render nothing. */
+/* Soft, slow-drifting glow orbs in the signature accent + a complementary
+   cyan -- a quiet ambient "alive" backdrop rather than the old hard-edged
+   color-block collage. Blurred and low-opacity so it reads as atmosphere,
+   never competes with foreground content. */
 .bg-fx__shape {
-    display: none;
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    will-change: transform;
+}
+
+.bg-fx__shape--1 {
+    width: 46vw;
+    height: 46vw;
+    top: -14vw;
+    left: -12vw;
+    background: radial-gradient(circle, rgba(85, 70, 255, 0.22), transparent 70%);
+    animation: glow-drift-a 22s ease-in-out infinite;
+}
+
+.bg-fx__shape--2 {
+    width: 34vw;
+    height: 34vw;
+    top: 8vh;
+    right: -10vw;
+    background: radial-gradient(circle, rgba(45, 212, 230, 0.16), transparent 70%);
+    animation: glow-drift-b 26s ease-in-out infinite;
+}
+
+.bg-fx__shape--3 {
+    width: 30vw;
+    height: 30vw;
+    bottom: -10vw;
+    left: 8vw;
+    background: radial-gradient(circle, rgba(124, 107, 255, 0.16), transparent 70%);
+    animation: glow-drift-c 28s ease-in-out infinite;
+}
+
+.bg-fx__shape--4 {
+    width: 20vw;
+    height: 20vw;
+    top: 46vh;
+    left: 4vw;
+    background: radial-gradient(circle, rgba(45, 212, 230, 0.12), transparent 70%);
+    animation: glow-drift-b 20s ease-in-out infinite reverse;
+}
+
+.bg-fx__shape--5 {
+    width: 18vw;
+    height: 18vw;
+    top: 2vh;
+    right: 12vw;
+    background: radial-gradient(circle, rgba(85, 70, 255, 0.14), transparent 70%);
+    animation: glow-drift-c 24s ease-in-out infinite reverse;
+}
+
+@keyframes glow-drift-a {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(4vw, 3vh) scale(1.12); }
+}
+
+@keyframes glow-drift-b {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-3vw, 4vh) scale(1.08); }
+}
+
+@keyframes glow-drift-c {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(3vw, -3vh) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bg-fx__shape { animation: none; }
 }
 
 h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.015em; }
@@ -226,8 +294,30 @@ a { color: var(--color-link); }
     width: 480px;
     height: 480px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(85, 70, 255, 0.14), rgba(85, 70, 255, 0) 70%);
+    background: radial-gradient(circle, rgba(85, 70, 255, 0.16), rgba(85, 70, 255, 0) 70%);
     pointer-events: none;
+    animation: hero-glow-breathe 9s ease-in-out infinite;
+}
+
+/* A faint animated grid, revealed only under the glow via a mask so it
+   reads as a technical backdrop rather than a busy tiled pattern. */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(85, 70, 255, 0.35) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(85, 70, 255, 0.35) 1px, transparent 1px);
+    background-size: 32px 32px;
+    -webkit-mask-image: radial-gradient(480px 480px at calc(100% + 160px) -220px, black, transparent 75%);
+    mask-image: radial-gradient(480px 480px at calc(100% + 160px) -220px, black, transparent 75%);
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+@keyframes hero-glow-breathe {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.08); }
 }
 
 .hero-inner {
@@ -444,7 +534,7 @@ a { color: var(--color-link); }
 
 .tool-card:hover, .tool-card:focus-visible {
     transform: translateY(-4px);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-lg), 0 0 0 1px rgba(85, 70, 255, 0.12), 0 0 32px -10px rgba(85, 70, 255, 0.4);
     border-color: #d7dae8;
 }
 
@@ -913,6 +1003,8 @@ a { color: var(--color-link); }
 /* ---------- Buttons ---------- */
 
 .primary-btn {
+    position: relative;
+    overflow: hidden;
     background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
     color: var(--color-on-accent);
     border: none;
@@ -925,6 +1017,19 @@ a { color: var(--color-link); }
     box-shadow: var(--shadow-accent);
     transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
 }
+
+/* A single light sweep on hover, not a looping shimmer -- reads as a
+   deliberate premium touch rather than a distracting ambient animation. */
+.primary-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.35) 48%, transparent 66%);
+    transform: translateX(-120%);
+    transition: transform 0.65s ease;
+}
+
+.primary-btn:not(:disabled):hover::after { transform: translateX(120%); }
 
 .primary-btn:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 12px 28px -6px rgba(85, 70, 255, 0.55); }
 .primary-btn:not(:disabled):active { transform: translateY(0); }
