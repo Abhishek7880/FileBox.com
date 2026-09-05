@@ -464,105 +464,10 @@ a { color: var(--color-link); }
     line-height: 1.6;
 }
 
-.hero-inner--split {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 2.5rem;
-    align-items: center;
-}
-
 .search-bar {
     position: relative;
     max-width: 480px;
     margin-top: 2rem;
-}
-
-/* ---- Hero drop-zone showcase panel ---- */
-
-.hero-dropzone {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    text-align: center;
-    min-height: 220px;
-    padding: 2rem 1.5rem;
-    border-radius: 22px;
-    text-decoration: none;
-    color: var(--color-text);
-    background:
-        linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
-        conic-gradient(from var(--dropzone-angle, 0deg), var(--color-accent), var(--color-accent-2), color-mix(in srgb, var(--color-accent) 30%, transparent), var(--color-accent)) border-box;
-    border: 2px dashed transparent;
-    overflow: hidden;
-    transition: transform var(--transition-smooth), box-shadow 0.35s ease;
-    animation: dropzone-spin 7s linear infinite;
-    box-shadow: var(--shadow-sm);
-}
-
-@keyframes dropzone-spin {
-    to { --dropzone-angle: 360deg; }
-}
-
-@property --dropzone-angle {
-    syntax: '<angle>';
-    initial-value: 0deg;
-    inherits: false;
-}
-
-.hero-dropzone:hover, .hero-dropzone.is-dragover {
-    transform: scale(1.015);
-    box-shadow: var(--shadow-lg), 0 0 40px -12px color-mix(in srgb, var(--color-accent) 55%, transparent);
-    animation-duration: 2.5s;
-}
-
-.hero-dropzone.is-dragover {
-    animation-duration: 1s;
-    transform: scale(1.03);
-}
-
-.hero-dropzone-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-    background: var(--color-accent-soft);
-    color: var(--color-accent);
-    margin-bottom: 0.3rem;
-    transition: transform 0.35s cubic-bezier(.2,.8,.2,1);
-}
-
-.hero-dropzone-icon svg { width: 22px; height: 22px; }
-
-.hero-dropzone:hover .hero-dropzone-icon { transform: translateY(-4px); }
-
-.hero-dropzone strong { font-size: 1rem; }
-.hero-dropzone-hint { font-size: 0.82rem; color: var(--color-muted); }
-
-/* Two faint floating document outlines drifting behind the panel text. */
-.hero-dropzone-doc {
-    position: absolute;
-    width: 40px;
-    height: 52px;
-    border: 1.5px solid var(--color-border);
-    border-radius: 6px;
-    pointer-events: none;
-    opacity: 0.5;
-}
-
-.hero-dropzone-doc--1 { top: 14px; left: 18px; transform: rotate(-10deg); animation: deco-float 8s ease-in-out infinite; }
-.hero-dropzone-doc--2 { bottom: 16px; right: 20px; transform: rotate(8deg); animation: deco-float 8s ease-in-out infinite 2s; }
-
-@media (max-width: 900px) {
-    .hero-inner--split { grid-template-columns: 1fr; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .hero-dropzone { animation: none; }
 }
 
 .search-icon {

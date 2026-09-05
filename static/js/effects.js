@@ -6,33 +6,12 @@ document.addEventListener("DOMContentLoaded", () => {
     initTypographyReveal(reducedMotion);
     initBackgroundParallax(reducedMotion);
     initHeaderScrollShadow();
-    initHeroDropzone();
 
     if (!reducedMotion && finePointer) {
         initMagneticButtons();
         initCardSpotlight();
     }
 });
-
-/* ---------------- Hero drop-zone (visual only -- see home.html) ---------------- */
-
-function initHeroDropzone() {
-    const zone = document.getElementById("hero-dropzone");
-    if (!zone) return;
-
-    ["dragenter", "dragover"].forEach((evt) =>
-        zone.addEventListener(evt, (e) => {
-            e.preventDefault();
-            zone.classList.add("is-dragover");
-        })
-    );
-    ["dragleave", "drop"].forEach((evt) =>
-        zone.addEventListener(evt, (e) => {
-            e.preventDefault();
-            zone.classList.remove("is-dragover");
-        })
-    );
-}
 
 /* ---------------- Header shadow on scroll ---------------- */
 
