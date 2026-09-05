@@ -26,26 +26,27 @@
             <span class="hero-dropzone-hint">Every tool below handles its own upload</span>
         </a>
     </div>
-</section>
 
-<!-- Purely decorative showcase strip -- every tool here is also reachable
-     (with full keyboard/screen-reader support) in the real grid below, so
-     this uses plain non-interactive spans rather than duplicate links. -->
-<div class="tools-ticker" aria-hidden="true">
-    <div class="tools-ticker__track">
-        {% for _ in "12" %}
-        <div class="tools-ticker__set">
-            {% for category, tools in categories.items %}{% for tool in tools %}
-            <span class="ticker-item" data-category="{{ category }}">
-                <span class="tool-icon-badge"><span class="tool-icon-glyph"></span></span>
-                <span class="ticker-item-name">{{ tool.name }}</span>
-                <span class="ticker-item-desc">{{ tool.description }}</span>
-            </span>
-            {% endfor %}{% endfor %}
+    <!-- Purely decorative showcase strip -- every tool here is also reachable
+         (with full keyboard/screen-reader support) in the real grid below, so
+         this uses plain non-interactive spans rather than duplicate links.
+         Lives inside the hero panel itself so it's visible with zero scrolling. -->
+    <div class="tools-ticker" aria-hidden="true">
+        <div class="tools-ticker__track">
+            {% for _ in "12" %}
+            <div class="tools-ticker__set">
+                {% for category, tools in categories.items %}{% for tool in tools %}
+                <span class="ticker-item" data-category="{{ category }}">
+                    <span class="tool-icon-badge"><span class="tool-icon-glyph"></span></span>
+                    <span class="ticker-item-name">{{ tool.name }}</span>
+                    <span class="ticker-item-desc">{{ tool.description }}</span>
+                </span>
+                {% endfor %}{% endfor %}
+            </div>
+            {% endfor %}
         </div>
-        {% endfor %}
     </div>
-</div>
+</section>
 
 <p id="no-results" class="no-results" hidden>No tools match “<span id="no-results-query"></span>”.</p>
 

@@ -601,10 +601,11 @@ a { color: var(--color-link); }
 .tools-ticker {
     position: relative;
     overflow: hidden;
-    margin: 0 0 3rem;
-    padding: 0.25rem 0;
-    -webkit-mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
-    mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+    margin: 2.25rem -2.5rem -3rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--color-border);
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 4%, black 96%, transparent);
+    mask-image: linear-gradient(90deg, transparent, black 4%, black 96%, transparent);
 }
 
 .tools-ticker__track {
@@ -628,9 +629,9 @@ a { color: var(--color-link); }
     flex-direction: column;
     align-items: flex-start;
     flex: none;
-    width: 220px;
-    padding: 1rem 1.1rem;
-    border-radius: var(--radius-sm);
+    width: 280px;
+    padding: 1.35rem 1.5rem;
+    border-radius: var(--radius);
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     box-shadow: var(--shadow-sm);
@@ -638,24 +639,24 @@ a { color: var(--color-link); }
 }
 
 .ticker-item .tool-icon-badge {
-    width: 40px;
-    height: 40px;
-    margin-bottom: 0.65rem;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 0.85rem;
 }
 
-.ticker-item .tool-icon-glyph { width: 19px; height: 19px; }
+.ticker-item .tool-icon-glyph { width: 24px; height: 24px; }
 
 .ticker-item-name {
-    font-size: 0.95rem;
+    font-size: 1.1rem;
     font-weight: 700;
     color: var(--color-text);
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.3rem;
 }
 
 .ticker-item-desc {
-    font-size: 0.8rem;
+    font-size: 0.87rem;
     color: var(--color-muted);
-    line-height: 1.4;
+    line-height: 1.45;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
