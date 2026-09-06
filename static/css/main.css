@@ -565,8 +565,8 @@ a { color: var(--color-link); }
     flex-direction: column;
     align-items: flex-start;
     flex: none;
-    width: 280px;
-    padding: 1.35rem 1.5rem;
+    width: 260px;
+    padding: 0.9rem 1.15rem;
     border-radius: var(--radius);
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -590,26 +590,26 @@ a { color: var(--color-link); }
 .ticker-item[data-category="general"]:hover, .ticker-item[data-category="general"]:focus-visible { box-shadow: var(--shadow-md), 0 0 0 1px color-mix(in srgb, var(--cat-general) 25%, transparent); }
 
 .ticker-item .tool-icon-badge {
-    width: 52px;
-    height: 52px;
-    margin-bottom: 0.85rem;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 0.5rem;
 }
 
-.ticker-item .tool-icon-glyph { width: 24px; height: 24px; }
+.ticker-item .tool-icon-glyph { width: 19px; height: 19px; }
 
 .ticker-item-name {
-    font-size: 1.1rem;
+    font-size: 0.98rem;
     font-weight: 700;
     color: var(--color-text);
-    margin-bottom: 0.3rem;
+    margin-bottom: 0.2rem;
 }
 
 .ticker-item-desc {
-    font-size: 0.87rem;
+    font-size: 0.82rem;
     color: var(--color-muted);
-    line-height: 1.45;
+    line-height: 1.4;
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
