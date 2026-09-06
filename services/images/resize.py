@@ -12,32 +12,68 @@ _MIN_QUALITY = 10
 _MIN_DIMENSION = 32
 
 
-def _to_pixels(value: float, unit: str, dpi: int) -> float:
+def _to_pixels(value: float, unit: str, dpi: int, orig_px: float) -> float:
     if unit == "in":
         return value * dpi
     if unit == "cm":
         return (value / _CM_PER_INCH) * dpi
+    if unit == "percent":
+        return orig_px * (value / 100)
     return value  # "px"
 
 
-def _resolve_dimensions(width, height, unit, dpi, lock_aspect_ratio, orig_w, orig_h):
-    target_w = _to_pixels(float(width), unit, dpi) if width not in (None, "") else None
-    target_h = _to_pixels(float(height), unit, dpi) if height not in (None, "") else None
+def _hex_to_rgb(hex_color: str) -> tuple[int, int, int]:
+    hex_color = (hex_color or "#ffffff").lstrip("#")
+    if len(hex_color) != 6:
+        return (255, 255, 255)
+    return tuple(int(hex_color[i : i + 2], 16) for i in (0, 2, 4))
 
-    if lock_aspect_ratio:
-        if target_w and not target_h:
-            target_h = orig_h * (target_w / orig_w)
-        elif target_h and not target_w:
-            target_w = orig_w * (target_h / orig_h)
-        elif target_w and target_h:
-            # requested box, preserving aspect ratio (fit within, like image-to-pdf's a4 mode)
-            scale = min(target_w / orig_w, target_h / orig_h)
-            target_w, target_h = orig_w * scale, orig_h * scale
-    else:
-        target_w = target_w or orig_w
-        target_h = target_h or orig_h
 
-    return max(1, round(target_w)), max(1, round(target_h))
+def _resolve_target_box(width, height, unit, dpi, orig_w, orig_h):
+    """Returns (target_w, target_h, both_given) -- both_given is False when
+    only one dimension was supplied, in which case the caller should derive
+    the other proportionally regardless of resize mode (there's no box to
+    stretch/fit/fill into yet, just a single constraint)."""
+    target_w = _to_pixels(float(width), unit, dpi, orig_w) if width not in (None, "") else None
+    target_h = _to_pixels(float(height), unit, dpi, orig_h) if height not in (None, "") else None
+
+    if target_w and not target_h:
+        target_h = orig_h * (target_w / orig_w)
+        return max(1, round(target_w)), max(1, round(target_h)), False
+    if target_h and not target_w:
+        target_w = orig_w * (target_h / orig_h)
+        return max(1, round(target_w)), max(1, round(target_h)), False
+    return max(1, round(target_w)), max(1, round(target_h)), True
+
+
+def _apply_resize_mode(img: Image.Image, target_w: int, target_h: int, mode: str, background_rgb) -> Image.Image:
+    if mode == "stretch":
+        return img.resize((target_w, target_h), Image.LANCZOS)
+
+    if mode == "fill":
+        # Cover the box (scale up to the larger ratio), then center-crop the
+        # overflow so the output is exactly target_w x target_h with nothing
+        # left empty -- some of the original image content gets cropped off.
+        scale = max(target_w / img.width, target_h / img.height)
+        scaled_w, scaled_h = max(1, round(img.width * scale)), max(1, round(img.height * scale))
+        scaled = img.resize((scaled_w, scaled_h), Image.LANCZOS)
+        left = (scaled_w - target_w) // 2
+        top = (scaled_h - target_h) // 2
+        return scaled.crop((left, top, left + target_w, top + target_h))
+
+    # "fit" (default): scale to fit entirely within the box (nothing cropped),
+    # then pad the leftover space with the background color so the output is
+    # still exactly target_w x target_h.
+    scale = min(target_w / img.width, target_h / img.height)
+    scaled_w, scaled_h = max(1, round(img.width * scale)), max(1, round(img.height * scale))
+    scaled = img.resize((scaled_w, scaled_h), Image.LANCZOS)
+    if scaled_w == target_w and scaled_h == target_h:
+        return scaled
+    canvas_mode = "RGBA" if scaled.mode in ("RGBA", "LA") else "RGB"
+    canvas = Image.new(canvas_mode, (target_w, target_h), background_rgb)
+    offset = ((target_w - scaled_w) // 2, (target_h - scaled_h) // 2)
+    canvas.paste(scaled, offset, scaled if scaled.mode == "RGBA" else None)
+    return canvas
 
 
 def _save_bytes(img: Image.Image, fmt: str, quality: int | None, save_kwargs: dict) -> bytes:
@@ -98,10 +134,13 @@ def run(input_paths: list[Path], options: dict, workdir: Path) -> list[OutputFil
     width = options.get("width")
     height = options.get("height")
     unit = options.get("unit", "px")
-    if unit not in ("px", "in", "cm"):
+    if unit not in ("px", "in", "cm", "percent"):
         raise ValueError(f"Unsupported unit '{unit}'.")
     dpi = int(options.get("dpi") or 96)
-    lock_aspect_ratio = options.get("lock_aspect_ratio", True)
+    resize_mode = options.get("resize_mode", "fit")
+    if resize_mode not in ("fit", "fill", "stretch"):
+        raise ValueError(f"Unsupported resize_mode '{resize_mode}'.")
+    background_rgb = _hex_to_rgb(options.get("background_color"))
     quality = int(options.get("quality") or 85)
     quality = min(100, max(1, quality))
     target_size_kb = options.get("target_size_kb")
@@ -114,10 +153,13 @@ def run(input_paths: list[Path], options: dict, workdir: Path) -> list[OutputFil
         fmt = img.format or "PNG"
         orig_w, orig_h = img.size
 
-        target_w, target_h = _resolve_dimensions(
-            width, height, unit, dpi, lock_aspect_ratio, orig_w, orig_h
-        )
-        resized = img.resize((target_w, target_h), Image.LANCZOS)
+        target_w, target_h, both_given = _resolve_target_box(width, height, unit, dpi, orig_w, orig_h)
+        if both_given:
+            resized = _apply_resize_mode(img, target_w, target_h, resize_mode, background_rgb)
+        else:
+            # Only one dimension was supplied -- the other was already derived
+            # proportionally, so this is just a plain aspect-preserving resize.
+            resized = img.resize((target_w, target_h), Image.LANCZOS)
 
         save_kwargs = {}
         if unit in ("in", "cm"):

@@ -2,6 +2,7 @@
     Unit
     <select name="unit" id="resize-unit" data-type="string">
         <option value="px" selected>Pixels (px)</option>
+        <option value="percent">Percent (%)</option>
         <option value="in">Inches (in)</option>
         <option value="cm">Centimeters (cm)</option>
     </select>
@@ -19,8 +20,22 @@
 </div>
 
 <label class="checkbox-label">
-    <input type="checkbox" name="lock_aspect_ratio" id="resize-lock" data-type="boolean" checked>
-    Auto-fit the other dimension (uncheck for custom independent width &amp; height)
+    <input type="checkbox" id="resize-lock" checked>
+    Auto-fit the other dimension as you type (uncheck to set width &amp; height independently)
+</label>
+
+<label>
+    Resize mode <span class="hint">(only matters when both width and height are set to something that doesn't match the original's own proportions)</span>
+    <select name="resize_mode" data-type="string">
+        <option value="fit" selected>Fit — keep the whole image, pad any leftover space</option>
+        <option value="fill">Fill — crop to fill the box exactly, nothing left over</option>
+        <option value="stretch">Stretch — force the exact box, ignoring proportions</option>
+    </select>
+</label>
+
+<label>
+    Background color <span class="hint">(fills the padding in Fit mode)</span>
+    <input type="color" name="background_color" data-type="string" value="#ffffff">
 </label>
 
 <label>
@@ -50,7 +65,7 @@
 
     let aspectRatio = null; // originalHeight / originalWidth
 
-    const unitLabels = { px: "(px)", in: "(in)", cm: "(cm)" };
+    const unitLabels = { px: "(px)", percent: "(%)", in: "(in)", cm: "(cm)" };
 
     unitSelect.addEventListener("change", () => {
         const label = unitLabels[unitSelect.value] || "";
@@ -79,12 +94,25 @@
     }
 
     widthInput.addEventListener("input", () => {
-        if (!lockCheckbox.checked || !aspectRatio || widthInput.value === "") return;
+        if (!lockCheckbox.checked || widthInput.value === "") return;
+        // Percent is already relative to each dimension's own original size,
+        // so keeping proportions just means mirroring the same percentage --
+        // multiplying by the image's aspect ratio would double-apply it.
+        if (unitSelect.value === "percent") {
+            heightInput.value = widthInput.value;
+            return;
+        }
+        if (!aspectRatio) return;
         heightInput.value = roundForUnit(parseFloat(widthInput.value) * aspectRatio);
     });
 
     heightInput.addEventListener("input", () => {
-        if (!lockCheckbox.checked || !aspectRatio || heightInput.value === "") return;
+        if (!lockCheckbox.checked || heightInput.value === "") return;
+        if (unitSelect.value === "percent") {
+            widthInput.value = heightInput.value;
+            return;
+        }
+        if (!aspectRatio) return;
         widthInput.value = roundForUnit(parseFloat(heightInput.value) / aspectRatio);
     });
 })();
