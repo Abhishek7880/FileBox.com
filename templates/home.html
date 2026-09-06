@@ -11,6 +11,12 @@
                 <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 105.03 11.87l4.55 4.55a1 1 0 001.42-1.42l-4.55-4.55A7 7 0 0010 3zm-5 7a5 5 0 1110 0 5 5 0 01-10 0z"/></svg>
                 <input type="search" id="tool-search" placeholder="Search tools… e.g. merge, compress, OCR" autocomplete="off">
             </div>
+            <div class="search-tabs" role="tablist" aria-label="Filter tools by category">
+                <button type="button" class="search-tab is-active" data-category="all" role="tab" aria-selected="true">All</button>
+                {% for category in categories.keys %}
+                <button type="button" class="search-tab" data-category="{{ category }}" role="tab" aria-selected="false">{{ category|title }}</button>
+                {% endfor %}
+            </div>
             <ul class="hero-badges">
                 <li>{{ tool_count }} free tools</li>
                 <li>Auto-deleted after {{ job_retention_hours }}h</li>

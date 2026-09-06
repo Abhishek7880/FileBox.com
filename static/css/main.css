@@ -482,6 +482,35 @@ a { color: var(--color-link); }
     margin-top: 1.25rem;
 }
 
+.search-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.85rem;
+}
+
+.search-tab {
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-muted);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.search-tab:hover { border-color: #d7dae8; color: var(--color-text); }
+.search-tab:active { transform: scale(0.96); }
+
+.search-tab.is-active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
 .hero-badges {
     display: flex;
     flex-wrap: wrap;
