@@ -2142,3 +2142,32 @@ a { color: var(--color-link); }
     .editor-toolbar { position: static; }
 }
 
+/* ---------- Adapt to short browser windows ---------- */
+
+/* A wide monitor with a short/unmaximized window has the same "not enough
+   vertical room" problem as a small screen, so react to actual viewport
+   height directly instead of guessing a fixed pixel budget. Each step
+   trims the least important thing first, so the search + tabs + ticker
+   cards (the actually useful part) survive the longest. Placed at the
+   very end of the file so these same-specificity overrides reliably win
+   the cascade over their base rules declared earlier. */
+@media (max-height: 800px) {
+    .hero-inner--split .tool-scene { display: none; }
+}
+
+@media (max-height: 700px) {
+    .hero-badges { display: none; }
+}
+
+@media (max-height: 620px) {
+    .ticker-item-desc { display: none; }
+    .hero h1 { font-size: clamp(1.5rem, 3vw, 2rem); }
+}
+
+@media (max-height: 560px) {
+    .search-tabs { display: none; }
+    .hero { padding-top: 1.5rem; }
+    .hero h1 { margin-bottom: 0.3rem; }
+    .hero p { display: none; }
+}
+
