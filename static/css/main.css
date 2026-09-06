@@ -482,6 +482,90 @@ a { color: var(--color-link); }
     margin-top: 1.25rem;
 }
 
+.search-suggestions {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    right: 0;
+    z-index: 20;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-lg);
+    padding: 0.4rem;
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.search-suggestion {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.5rem 0.6rem;
+    border-radius: 8px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.search-suggestion:hover, .search-suggestion.is-active {
+    background: var(--color-primary-soft);
+}
+
+.search-suggestion .tool-icon-badge {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 0;
+    flex: none;
+}
+
+.search-suggestion .tool-icon-glyph { width: 15px; height: 15px; }
+
+.search-suggestion-text { min-width: 0; }
+
+.search-suggestion-name {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.search-suggestion-category {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--color-muted);
+    text-transform: capitalize;
+}
+
+/* The badge cloned into a suggestion loses its original .tool-card/
+   .tool-category ancestry, so re-key the same tint/glyph selection off
+   the data-category/-tool carried onto .search-suggestion itself
+   (home_search.js) instead of duplicating the whole rule set. */
+.search-suggestion[data-category="pdf"] .tool-icon-badge { background: var(--cat-pdf-soft); }
+.search-suggestion[data-category="pdf"] .tool-icon-glyph { background-color: var(--cat-pdf); }
+.search-suggestion[data-category="image"] .tool-icon-badge { background: var(--cat-image-soft); }
+.search-suggestion[data-category="image"] .tool-icon-glyph { background-color: var(--cat-image); }
+.search-suggestion[data-category="ocr"] .tool-icon-badge { background: var(--cat-ocr-soft); }
+.search-suggestion[data-category="ocr"] .tool-icon-glyph { background-color: var(--cat-ocr); }
+.search-suggestion[data-category="office"] .tool-icon-badge { background: var(--cat-office-soft); }
+.search-suggestion[data-category="office"] .tool-icon-glyph { background-color: var(--cat-office); }
+.search-suggestion[data-category="general"] .tool-icon-badge { background: var(--cat-general-soft); }
+.search-suggestion[data-category="general"] .tool-icon-glyph { background-color: var(--cat-general); }
+
+.search-suggestion[data-tool="pdf-editor"] .tool-icon-glyph { -webkit-mask-image: var(--icon-pdf-editor); mask-image: var(--icon-pdf-editor); }
+.search-suggestion[data-tool="pdf-merge"] .tool-icon-glyph { -webkit-mask-image: var(--icon-pdf-merge); mask-image: var(--icon-pdf-merge); }
+.search-suggestion[data-tool="pdf-split"] .tool-icon-glyph { -webkit-mask-image: var(--icon-pdf-split); mask-image: var(--icon-pdf-split); }
+.search-suggestion[data-tool="pdf-compress"] .tool-icon-glyph { -webkit-mask-image: var(--icon-pdf-compress); mask-image: var(--icon-pdf-compress); }
+.search-suggestion[data-tool="pdf-rotate"] .tool-icon-glyph { -webkit-mask-image: var(--icon-pdf-rotate); mask-image: var(--icon-pdf-rotate); }
+.search-suggestion[data-tool="pdf-to-image"] .tool-icon-glyph { -webkit-mask-image: var(--icon-pdf-to-image); mask-image: var(--icon-pdf-to-image); }
+.search-suggestion[data-tool="image-to-pdf"] .tool-icon-glyph { -webkit-mask-image: var(--icon-image-to-pdf); mask-image: var(--icon-image-to-pdf); }
+.search-suggestion[data-tool="image-compress"] .tool-icon-glyph { -webkit-mask-image: var(--icon-image-compress); mask-image: var(--icon-image-compress); }
+.search-suggestion[data-tool="image-resize"] .tool-icon-glyph { -webkit-mask-image: var(--icon-image-resize); mask-image: var(--icon-image-resize); }
+.search-suggestion[data-tool="image-convert"] .tool-icon-glyph { -webkit-mask-image: var(--icon-image-convert); mask-image: var(--icon-image-convert); }
+.search-suggestion[data-tool="ocr-image-to-text"] .tool-icon-glyph { -webkit-mask-image: var(--icon-ocr-image-to-text); mask-image: var(--icon-ocr-image-to-text); }
+
 .search-tabs {
     display: flex;
     flex-wrap: wrap;
