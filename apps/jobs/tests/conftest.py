@@ -23,6 +23,17 @@ def pdf_merge_tool(db):
     )
 
 
+@pytest.fixture
+def image_resize_tool(db):
+    return Tool.objects.create(
+        slug="image-resize",
+        name="Resize Image",
+        category=Tool.Category.IMAGE,
+        allowed_extensions=[".jpg", ".jpeg", ".png", ".webp"],
+        max_file_size_mb=25,
+    )
+
+
 def make_pdf_bytes(page_count=1) -> bytes:
     writer = PdfWriter()
     for _ in range(page_count):

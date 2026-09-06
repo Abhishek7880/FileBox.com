@@ -103,3 +103,29 @@ def test_a_different_guest_session_cannot_access_the_job(api_client, pdf_merge_t
     other_client = APIClient()
     resp = other_client.get(f"/api/jobs/{public_id}")
     assert resp.status_code == 404
+
+
+@pytest.mark.django_db
+def test_tool_validation_error_surfaces_its_own_message_not_the_generic_one(api_client, image_resize_tool):
+    # A perfectly valid image, but no width/height option -- image-resize's
+    # own ValueError ("At least one of 'width' or 'height' is required.")
+    # should reach the user as-is, not get masked by the generic "file may
+    # be corrupt" fallback meant for actual library-internal failures.
+    import io
+
+    from PIL import Image
+
+    buf = io.BytesIO()
+    Image.new("RGB", (100, 100), "red").save(buf, format="PNG")
+    buf.seek(0)
+
+    resp = api_client.post("/api/jobs", {"tool_slug": "image-resize"}, format="json")
+    public_id = resp.data["public_id"]
+
+    upload = SimpleUploadedFile("photo.png", buf.read(), content_type="image/png")
+    resp = api_client.post(f"/api/jobs/{public_id}/files", {"file": upload}, format="multipart")
+    assert resp.status_code == 201, resp.data
+
+    resp = api_client.post(f"/api/jobs/{public_id}/start")
+    assert resp.data["status"] == ProcessingJob.Status.FAILED
+    assert resp.data["error_message"] == "At least one of 'width' or 'height' is required."

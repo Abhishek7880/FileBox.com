@@ -102,7 +102,14 @@ def _record_usage(job, success, duration_ms):
 
 
 def _sanitize_error(exc: Exception) -> str:
-    # Never leak file paths, contents, or raw library tracebacks to the client.
+    # ValueError is how tool code reports its own validation problems (bad
+    # options, out-of-range pages, missing required fields) in plain,
+    # self-authored text with no file paths or internals -- safe to show
+    # as-is, and far more useful than the generic fallback below. Anything
+    # else is a library-internal failure (corrupt file, unsupported codec,
+    # etc.) that could contain paths/content, so it stays masked.
+    if isinstance(exc, ValueError) and str(exc):
+        return str(exc)
     return "Processing failed. The file may be corrupt, password-protected, or in an unsupported format."
 
 
